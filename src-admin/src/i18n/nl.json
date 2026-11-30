@@ -125,5 +125,8 @@
     "web_sockets": "Force Web-Sockets",
     "whiteList": "Toegangslijst",
     "whitelist_only_with_integrated_socket": "Witte lijst werkt alleen met geïntegreerde socket-io-interface",
-    "write": "wrire"
+    "write": "wrire",
+    "ping_interval": "Ping-interval (ms)",
+    "ping_timeout": "Ping-time-out (ms)",
+    "ping_info": "Hoe snel een verbroken verbinding van de geïntegreerde socket.io wordt gedetecteerd. Met de standaardwaarden (120000 / 30000 ms) kan een client tot 2,5 minuten bevroren waarden tonen nadat de server weg is, bijv. na een failover. Kleinere waarden (bijv. 10000 / 5000) detecteren dit eerder, ten koste van één ping per client per interval."
 }

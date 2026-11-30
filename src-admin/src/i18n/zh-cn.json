@@ -125,5 +125,8 @@
     "web_sockets": "强制Web-Sockets",
     "whiteList": "访问列表",
     "whitelist_only_with_integrated_socket": "白名单仅适用于集成的 socket-io 接口",
-    "write": "可写"
+    "write": "可写",
+    "ping_interval": "Ping 间隔（毫秒）",
+    "ping_timeout": "Ping 超时（毫秒）",
+    "ping_info": "检测内置 socket.io 连接丢失的速度。使用默认值（120000 / 30000 毫秒）时，服务器消失后（例如故障切换后），客户端可能在长达 2.5 分钟内显示冻结的值。较小的值（例如 10000 / 5000）可更早检测到，代价是每个客户端每个间隔一次 ping。"
 }

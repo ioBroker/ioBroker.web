@@ -125,5 +125,8 @@
     "web_sockets": "Force Web-Sockets",
     "whiteList": "Access list",
     "whitelist_only_with_integrated_socket": "White list works only with integrated socket-io interface",
-    "write": "write"
+    "write": "write",
+    "ping_interval": "Ping interval (ms)",
+    "ping_timeout": "Ping timeout (ms)",
+    "ping_info": "How fast a lost connection of the integrated socket.io is detected. With the defaults (120000 / 30000 ms), a client may show frozen values for up to 2.5 minutes after the server is gone, e.g. after a failover. Smaller values (e.g. 10000 / 5000) detect it sooner, at the cost of one ping per client per interval."
 }

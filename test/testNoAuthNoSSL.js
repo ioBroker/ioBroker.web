@@ -57,6 +57,10 @@ describe('Test WEB', function () {
             config.native.showFolderIndex = true;
             config.native.certPublic = 'defaultPublic';
             config.native.certPrivate = 'defaultPrivate';
+            // integrated socket.io instead of pure web sockets (testNoAuthSSL keeps them), to check its ping
+            config.native.usePureWebSockets = false;
+            config.native.pingInterval = 10000;
+            config.native.pingTimeout = '5000'; // admin may store a string
 
             await setup.setAdapterConfig(config.common, config.native);
 
@@ -74,6 +78,16 @@ describe('Test WEB', function () {
     }).timeout(30000);
 
     initTests();
+
+    it('Test WEB: integrated socket.io uses the configured ping', async () => {
+        // the handshake of socket.io 2 (EIO 3) announces the ping settings of the server
+        const res = await fetch('http://127.0.0.1:18802/socket.io/?EIO=3&transport=polling');
+        const text = await res.text();
+        const handshake = JSON.parse(text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1));
+        if (handshake.pingInterval !== 10000 || handshake.pingTimeout !== 5000) {
+            throw new Error(`Unexpected ping settings: ${handshake.pingInterval} / ${handshake.pingTimeout}`);
+        }
+    });
 
     after('Test WEB: Stop js-controller', function (done) {
         this.timeout(9000);

@@ -120,6 +120,10 @@ export interface WebAdapterConfig {
     disableObjects: boolean;
     doNotCheckPublicIP: boolean;
     forceWebSockets: boolean;
+    /** Interval in ms between the pings of the integrated socket.io server (default 120000) */
+    pingInterval: number | string;
+    /** Time in ms to wait for the answer to a ping before the connection is closed (default 30000) */
+    pingTimeout: number | string;
     /**
      * Speak HTTP/2, with HTTP/1.1 as fallback for clients that do not offer it. Has an effect only with
      * {@link secure}: browsers use HTTP/2 over TLS only. Enabled by default; switch it off to stay with HTTP/1.1.

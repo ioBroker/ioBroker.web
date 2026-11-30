@@ -577,6 +577,35 @@ export default class Options extends Component<OptionsProps, OptionsState> {
                                     onChange={onChange}
                                 />
                             ) : null}
+                            {!native.socketio && !native.usePureWebSockets ? (
+                                <InfoBox
+                                    type="info"
+                                    closeable
+                                    storeId="web.ping"
+                                >
+                                    {I18n.t('ping_info')}
+                                </InfoBox>
+                            ) : null}
+                            {!native.socketio && !native.usePureWebSockets ? (
+                                <div>
+                                    <CustomInput
+                                        title="ping_interval"
+                                        attr="pingInterval"
+                                        type="number"
+                                        style={{ marginTop: 10, marginRight: 20 }}
+                                        native={native}
+                                        onChange={onChange}
+                                    />
+                                    <CustomInput
+                                        title="ping_timeout"
+                                        attr="pingTimeout"
+                                        type="number"
+                                        style={{ marginTop: 10 }}
+                                        native={native}
+                                        onChange={onChange}
+                                    />
+                                </div>
+                            ) : null}
                         </Box>
                         <Box
                             component="div"

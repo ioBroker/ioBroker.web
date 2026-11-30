@@ -125,5 +125,8 @@
     "web_sockets": "Wymuszaj gniazda internetowe",
     "whiteList": "Lista dostępu",
     "whitelist_only_with_integrated_socket": "Biała lista działa tylko ze zintegrowanym interfejsem socket-io",
-    "write": "wrire"
+    "write": "wrire",
+    "ping_interval": "Interwał pingu (ms)",
+    "ping_timeout": "Limit czasu pingu (ms)",
+    "ping_info": "Jak szybko wykrywane jest utracone połączenie wbudowanego socket.io. Przy wartościach domyślnych (120000 / 30000 ms) klient może pokazywać zamrożone wartości do 2,5 minuty po zniknięciu serwera, np. po przełączeniu awaryjnym. Mniejsze wartości (np. 10000 / 5000) wykrywają to wcześniej, kosztem jednego pingu na klienta na interwał."
 }

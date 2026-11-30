@@ -125,5 +125,8 @@
     "web_sockets": "Web-Sockets erzwingen",
     "whiteList": "Zugangsliste",
     "whitelist_only_with_integrated_socket": "Whitelist funktioniert nur mit integrierter Socket-io-Schnittstelle",
-    "write": "schreiben"
+    "write": "schreiben",
+    "ping_interval": "Ping-Intervall (ms)",
+    "ping_timeout": "Ping-Timeout (ms)",
+    "ping_info": "Wie schnell eine verlorene Verbindung des integrierten socket.io erkannt wird. Mit den Standardwerten (120000 / 30000 ms) kann ein Client bis zu 2,5 Minuten eingefrorene Werte anzeigen, nachdem der Server weg ist, z. B. nach einem Failover. Kleinere Werte (z. B. 10000 / 5000) erkennen es früher, kosten aber einen Ping pro Client und Intervall."
 }
