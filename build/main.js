@@ -1359,58 +1359,40 @@ class WebAdapter extends adapter_core_1.Adapter {
             .replace(/\s/g, '_')
             .replace(/\./g, '_')
             .toLowerCase();
-        if (this.bruteForce[userName] && this.bruteForce[userName].errors > 4) {
-            let minutes = Date.now() - this.bruteForce[userName].time;
-            if (this.bruteForce[userName].errors < 7) {
-                if (Date.now() - this.bruteForce[userName].time < 60000) {
-                    minutes = 1;
-                }
-                else {
-                    minutes = 0;
-                }
-            }
-            else if (this.bruteForce[userName].errors < 10) {
-                if (Date.now() - this.bruteForce[userName].time < 180000) {
-                    minutes = Math.ceil((180000 - minutes) / 60000);
-                }
-                else {
-                    minutes = 0;
-                }
-            }
-            else if (this.bruteForce[userName].errors < 15) {
-                if (Date.now() - this.bruteForce[userName].time < 600000) {
-                    minutes = Math.ceil((600000 - minutes) / 60000);
-                }
-                else {
-                    minutes = 0;
-                }
-            }
-            else if (Date.now() - this.bruteForce[userName].time < 3600000) {
-                minutes = Math.ceil((3600000 - minutes) / 60000);
-            }
-            else {
-                minutes = 0;
-            }
+        // js-controller finds a user by its name as well, so "max" can be system.user.maximilian. It answers
+        // with the ID it found (also for a wrong password), and the second factor, the count of failed
+        // attempts and the session belong to that ID, not to what was typed
+        void this.checkPassword(userName, password || '', (success, userId) => {
+            const user = (userId || userName).replace(/^system\.user\./, '');
+            const minutes = this.getLockMinutes(user);
             if (minutes) {
                 return cb(new Error(`Too many errors. Try again in ${minutes} ${minutes === 1 ? 'minute' : 'minutes'}.`), { logged_in: false });
             }
-        }
-        void this.checkPassword(userName, password || '', (success) => {
             if (!success) {
-                this.bruteForce[userName] = this.bruteForce[userName] || { errors: 0 };
-                this.bruteForce[userName].time = Date.now();
-                this.bruteForce[userName].errors++;
+                this.bruteForce[user] ||= { errors: 0, time: 0 };
+                this.bruteForce[user].time = Date.now();
+                this.bruteForce[user].errors++;
+                return cb(null, { logged_in: false });
             }
-            else if (this.bruteForce[userName]) {
-                delete this.bruteForce[userName];
-            }
-            if (success) {
-                void this.checkSecondFactor(userName, otp).then(result => cb(null, result));
-                return;
-            }
-            return cb(null, { logged_in: false });
+            delete this.bruteForce[user];
+            void this.checkSecondFactor(user, otp).then(result => cb(null, result));
         });
     };
+    /**
+     * Minutes the user still has to wait after too many wrong passwords: from 5 errors 1 minute, from 7
+     * 3 minutes, from 10 10 minutes, from 15 one hour, counted from the last error. 0 if not locked.
+     *
+     * @param user ID of the user without `system.user.`
+     */
+    getLockMinutes(user) {
+        const entry = this.bruteForce[user];
+        if (!entry || entry.errors < 5) {
+            return 0;
+        }
+        const lock = entry.errors < 7 ? 60_000 : entry.errors < 10 ? 180_000 : entry.errors < 15 ? 600_000 : 3_600_000;
+        const left = lock - (Date.now() - entry.time);
+        return left > 0 ? Math.ceil(left / 60_000) : 0;
+    }
     /**
      * After a right password: check the second factor, if the user has switched it on
      *

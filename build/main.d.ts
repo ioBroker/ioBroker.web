@@ -212,6 +212,13 @@ export declare class WebAdapter extends Adapter {
      */
     checkUser: (userName: string | undefined, password: string | undefined, cb: (err: Error | null, result?: LoginResult) => void, otp?: string | null) => void;
     /**
+     * Minutes the user still has to wait after too many wrong passwords: from 5 errors 1 minute, from 7
+     * 3 minutes, from 10 10 minutes, from 15 one hour, counted from the last error. 0 if not locked.
+     *
+     * @param user ID of the user without `system.user.`
+     */
+    private getLockMinutes;
+    /**
      * After a right password: check the second factor, if the user has switched it on
      *
      * @param user the user whose password was right

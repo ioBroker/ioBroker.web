@@ -367,6 +367,11 @@ This is off by default. When enabled:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Fixed: web did not start with "Cannot find module 'passport'" (#737)
+* (@GermanBluefox) Improved authentication
+* (@GermanBluefox) Updated packages
+
 ### 9.7.0 (2026-11-15)
 * (@GermanBluefox) Two-factor authentication with an authenticator app: the login page asks for the code after the password, users with it cannot log in with the password alone (basic authentication, socket)
 * (@GermanBluefox) Updated `@iobroker/webserver` to 3.5.0 and `@iobroker/socket-classes` to 2.11.0 (two-factor authentication)

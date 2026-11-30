@@ -8,6 +8,8 @@ const { base32Decode, hotp, totpStep } = require('@iobroker/webserver');
 const webPort = 18806;
 const baseUrl = `http://localhost:${webPort}`;
 const testUser = 'totp-test-user';
+// js-controller finds a user by its name too: the login with it must reach the second factor of the ID
+const testUserName = 'totp-display-name';
 const testPassword = 'totp-test-password';
 let objects;
 let states;
@@ -84,6 +86,7 @@ function formLogin(form) {
 
 describe('Two-factor authentication (TOTP)', function () {
     let secret;
+    let backupCodes;
 
     before('Start Web with authentication', async function () {
         this.timeout(600000);
@@ -121,7 +124,7 @@ describe('Two-factor authentication (TOTP)', function () {
         await objects.setObject(`system.user.${testUser}`, {
             _id: `system.user.${testUser}`,
             type: 'user',
-            common: { name: testUser, enabled: true, password: hashPassword(testPassword) },
+            common: { name: testUserName, enabled: true, password: hashPassword(testPassword) },
             native: {},
         });
     });
@@ -138,6 +141,7 @@ describe('Two-factor authentication (TOTP)', function () {
 
         const enabled = await axios.post(`${baseUrl}/2fa/enable`, { code: codeFor(secret) }, { headers });
         assert.strictEqual(enabled.data.backupCodes.length, 10);
+        backupCodes = enabled.data.backupCodes;
 
         const obj = await objects.getObjectAsync(`system.user.${testUser}`);
         const stored = obj.common.externalAuthentication.totp;
@@ -195,6 +199,29 @@ describe('Two-factor authentication (TOTP)', function () {
         );
         assert.strictEqual(response.status, 401);
         assert.strictEqual(response.data.error, 'otp_required');
+    });
+
+    it('asks for the code when the user logs in with its name instead of the ID', async function () {
+        this.timeout(10000);
+        const app = await axios.post(
+            `${baseUrl}/loginApp`,
+            { username: testUserName, password: testPassword },
+            { validateStatus: () => true },
+        );
+        assert.strictEqual(app.status, 401, `logged in without the code: ${JSON.stringify(app.data)}`);
+        assert.strictEqual(app.data.error, 'otp_required');
+
+        const first = await formLogin({ username: testUserName, password: testPassword });
+        assert.strictEqual(first.status, 302);
+        const ticket = new URL(first.headers.location, baseUrl).searchParams.get('otp');
+        assert.ok(ticket, `expected the code step, got ${first.headers.location}`);
+
+        // the session belongs to the ID, not to the name that was typed
+        const ok = await formLogin({ otpTicket: ticket, otp: backupCodes[0] });
+        assert.ok(!ok.headers.location.includes('login/index.html'), ok.headers.location);
+        const loggedIn = await getUser(ok);
+        assert.strictEqual(loggedIn.status, 200, `not logged in after the code: ${loggedIn.headers.location}`);
+        assert.strictEqual(loggedIn.data.user, testUser);
     });
 
     after('Stop js-controller', function (done) {
