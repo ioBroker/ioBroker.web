@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "web",
-    "version": "9.7.0",
+    "version": "9.7.1",
     "titleLang": {
       "en": "WEB server",
       "de": "WEB-Server",
@@ -16,6 +16,19 @@
       "zh-cn": "Web服务器"
     },
     "news": {
+      "9.7.1": {
+        "en": "Fixed: web did not start with \"Cannot find module 'passport'\" (#737)\nImproved authentication\nUpdated packages",
+        "de": "Behoben: Web begann nicht mit „Modul 'Pass' nicht gefunden“ (#737)\nBessere Authentifizierung\nNeue Pakete",
+        "ru": "Исправлено: веб-страница не запускалась с сообщением «Не удается найти модуль 'passport'» (#737)\nУлучшенная аутентификация\nОбновленные пакеты",
+        "pt": "Corrigido: a web não começava com o módulo 'passport'” (#737)\nMelhor autenticação\nPacotes novos",
+        "nl": "Opgelost: het web begon niet met „Kan module 'paspoort' niet vinden” (#737)\nVerbeterde authenticatie\nBijgewerkte pakketten",
+        "fr": "Corrigé : Web ne démarrait pas avec « Module « passeport » » (#737)\nAuthentification améliorée\nPackages mis à jour",
+        "it": "Risolto: il web non iniziava con «Modulo passaporto» (#737)\nAutenticazione migliorata\nPacchi nuovi",
+        "es": "Corregido: la web no empezaba por «No se encuentra el módulo «pasaporte» (#737)\nAutenticación mejorada\nPaquetes nuevos",
+        "pl": "Naprawiono: web nie zaczynał się od „Nie można znaleźć modułu 'paszport'” (#737)\nLepsze uwierzytelni\nZaktualizowane pakiety",
+        "uk": "Виправлено: веб-сайт не розпочався з «Не вдалося знайти модуль «паспорт» (#737)\nПокращена аутентифікація\nОновлені пакети",
+        "zh-cn": "修复：网页未以 “找不到模块'护照'” 开头 (#737)\n改进了身份验证\n更新的软件包"
+      },
       "9.7.0": {
         "en": "Two-factor authentication with an authenticator app: the login page asks for the code after the password, users with it cannot log in with the password alone (basic authentication, socket)\nUpdated `@iobroker/webserver` to 3.5.0 and `@iobroker/socket-classes` to 2.11.0 (two-factor authentication)",
         "de": "2-Faktor-Authentifizierung mit einer Authenticator-App: Die Anmeldeseite fragt nach dem Passwort nach dem Code, Benutzer können sich nicht allein anmelden (Basic Authentication, Socket)\n`@iobroker /webserver` auf 3.5.0 und `@iobroker /socket-classes` auf 2.11.0 aktualisiert (2FA)",
@@ -93,19 +106,6 @@
         "pl": "Rozszerzenia internetowe mogą nazywać ścieżki pod nazwą adaptera, którą chronią (`publicRoutes () `, patrz [Web-Extensions-HowTo.md] (Web-Extensions-HowTo.md)). web przekazuje takie żądania do rozszerzenia przed jego loginem, więc klient posiadający własne dane uwierzytelniające, np. klient MCP z tokenem adaptera, nie jest już odrzucane z 401",
         "uk": "Веб-розширення можуть називати шляхи під назвою адаптера, які вони захищають себе (`PublicRoutes () `, див. [Web-extensions-howto.md] (Web-extensions-howto.md)). web передає такі запити розширенню перед його логіном, тому клієнту з власними обліковими даними, наприклад клієнт MCP з токеном адаптера, більше не відмовляється з 401",
         "zh-cn": "Web 扩展可以在其适配器名称下方命名路径以保护自己（`publicRoutes () `，参见 [Web-extensions-Howto.md]（Web-extensions-Howto.md））。Web 在扩展程序登录之前将此类请求交给扩展程序，因此拥有自己的凭据的客户端，例如带有适配器令牌的 MCP 客户端，不会再被 401 拒绝"
-      },
-      "9.2.0": {
-        "en": "`logo.svg`, `favicon.ico` and `manifest.json` of the start page are revalidated on every load (304 while unchanged) instead of being cached forever, so a new version reaches the browser\nWeb components written with React (see [`@iobroker/web-components`](https://github.com/ioBroker/web-components)) find React 19 and 18 as one ES module each at `/lib/esm/react-19.js` and `/lib/esm/react-18.js`, as in admin. Before, such a component failed to load under web, e.g. the flow diagram in vis-2",
-        "de": "`logo.svg`, `favicon.ico` und `manifest.json` der Startseite werden bei jedem Laden (304 unverändert) neu validiert und nicht ewig gecacht, sodass eine neue Version im Browser landet\nMit React geschriebene Webkomponenten (siehe [`@iobroker /web-components`] (https://github.com/ioBroker/web-components)) finden React 19 und 18 als je ein ES-Modul unter `/lib/esm/react-19.js` und `/lib/esm/react-18.js`, wie in admin. Vorher lud eine solche Komponente nicht im Web, z. B. das Flussdiagramm in Vis-2",
-        "ru": "`logo.svg`, `favicon.ico` и `manifest.json` стартовой страницы перепроверяются при каждой загрузке (304 без изменений) вместо того, чтобы постоянно кэшироваться, поэтому в браузер попадает новая версия\nВеб-компоненты, написанные с помощью React (см. [`@iobroker /web-components`] (https://github.com/ioBroker/web-components)), считают React 19 и 18 одним модулем ES по адресам `/lib/esm/react-19.js` и `/lib/esm/react-18.js`, как и в admin. Раньше такой компонент не загружался в Интернете, например блок-схема в vis-2",
-        "pt": "`logo.svg`, `favicon.ico` e `manifest.json` da página inicial são revalidados a cada carregamento (304) em vez de ficarem em cache para sempre.\nComponentes Web escritos com React (veja [`@iobroker /web-components`] (https://github.com/ioBroker/web-components)) encontram o React 19 e 18 como um módulo ES em `/lib/esm/react-18.js` e `/lib/esm/react-18.js`, como em admin. Antes, tal componente não carregava na web, como o fluxograma em vis-2",
-        "nl": "`logo.svg`, `favicon.ico` en `manifest.json` van de startpagina worden opnieuw gevalideerd bij elke lading (304, maar ongewijzigd) in plaats van voor altijd in de cache te worden opgeslagen, zodat een nieuwe versie de browser bereikt\nWebcomponenten die met React zijn geschreven (zie [`@iobroker /web-components`] (https://github.com/ioBroker/web-components)) vinden React 19 en 18 als één ES-module, elk op `/lib/esm/react-19.js` en in `/lib/esm/react-18.js`, zoals in admin. Vroeger kon zo'n component niet onder het web worden geladen, bijvoorbeeld het stroomschema in vis-2",
-        "fr": "`logo.svg`, `favicon.ico` et `manifest.json` de la page d'accueil sont revalidés à chaque chargement (304 sans changement) au lieu d'être mis en cache pour toujours.\nLes composants Web écrits avec React (voir [`@iobroker /web-components`] (https://github.com/ioBroker/web-components)) regroupent React 19 et 18 dans un seul module ES, dans « /lib/esm/react-19.js » et « /lib/esm/react-18.js », comme dans admin. Avant, un tel composant ne se chargeait pas sur le Web, par exemple le schéma dans Vis-2",
-        "it": "logo.svg, favicon.ico e manifest.json della pagina iniziale vengono riconvalidati a ogni caricamento (304 senza modifiche), quindi una nuova versione arriva nel browser\nI componenti Web scritti con React (vedi [@iobroker /web-components] (https://github.com/ioBroker/web-components)) trovano React 19 e 18 come modulo ES ciascuno in `/lib/esm/react-19.js` e `/lib/esm/react-18.js`, come in admin. Prima, tale componente non si caricava sul web, ad es. in vis-2",
-        "es": "`logo.svg`, `favicon.ico` y `manifest.json» de la página de inicio se revalidan cada vez que se carga (304 sin cambios) en lugar de guardarse en caché para siempre, por lo que llega una nueva versión al navegador\nLos componentes web escritos con React (consulte [`@iobroker /web-components`] (https://github.com/ioBroker/web-components)) encuentran React 19 y 18 como un módulo ES en `/lib/esm/react-19.js y `/lib/esm/react-18.js, como en admin. Antes, ese componente no se cargaba en la web, por ejemplo, el diagrama de flujo de vis-2",
-        "pl": "`logo.svg`, `favicon.ico` i `manifest.json` strony startowej są ponownie sprawdzane przy każdym obciążeniu (304 bez zmian) zamiast być buforowane na zawsze, więc nowa wersja dociera do przeglądarki\nKomponenty WWW napisane za pomocą React (patrz [`@iobroker /web-components`] (https://github.com/ioBroker/web-components)) znajdują React 19 i 18 jako jeden moduł ES każdy w `/lib/esm/react-19.js` i `/lib/esm/react-18.js`, jak w admin. Wcześniej taki komponent nie mógł załadować się pod siecią, np. schemat przepływu w vis-2",
-        "uk": "`logo.svg`, `favicon.ico` і `manifest.json` початкової сторінки повторюються при кожному завантаженні (304 при незмінному) замість того, щоб назавжди кешуватись, тому нова версія потрапляє до браузера\nВеб-компоненти, написані за допомогою React (див. [`@iobroker /web-components`] (https://github.com/ioBroker/web-components)) знаходять React 19 та 18 як один модуль ES кожен у `/lib/esm/react-19.js` та `/lib/esm/react-18.js`, як у admin. Раніше такий компонент не завантажувався під павутину, наприклад, блок-схема у vis-2",
-        "zh-cn": "起始页的 `logo.svg`、`favicon.ico` 和 `manifest.json` 在每次加载时都会重新验证（304 不变），而不是永久缓存，因此浏览器会发布新版本\n使用 React 编写的 Web 组件（参见 [`@iobroker /web-components`] (https://github.com/ioBroker/web-components)）在 `/lib/esm/react-19.js` 和 `/lib/esm/react-19.js` 和 `/lib/esm/react-18.js` 中将 React 19 和 18 视为一个 ES 模块，就像在管理员中一样。以前，这样的组件无法在 Web 下加载，例如 vis-2 中的流程图"
       }
     },
     "desc": {
