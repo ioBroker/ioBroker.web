@@ -202,6 +202,8 @@
     "disableStates": false,
     "disableObjects": false,
     "forceWebSockets": false,
+    "pingInterval": 120000,
+    "pingTimeout": 30000,
     "http2": true,
     "language": "",
     "loadingBackgroundColor": "",

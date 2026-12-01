@@ -125,5 +125,8 @@
     "web_sockets": "Force Web-Sockets",
     "whiteList": "Elenco di accesso",
     "whitelist_only_with_integrated_socket": "La lista bianca funziona solo con l'interfaccia socket-io integrata",
-    "write": "wrire"
+    "write": "wrire",
+    "ping_interval": "Intervallo di ping (ms)",
+    "ping_timeout": "Timeout del ping (ms)",
+    "ping_info": "Quanto velocemente viene rilevata una connessione persa del socket.io integrato. Con i valori predefiniti (120000 / 30000 ms), un client può mostrare valori bloccati fino a 2,5 minuti dopo la scomparsa del server, ad es. dopo un failover. Valori più piccoli (ad es. 10000 / 5000) la rilevano prima, al costo di un ping per client per intervallo."
 }
