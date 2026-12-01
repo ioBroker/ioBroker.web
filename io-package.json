@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "web",
-    "version": "9.7.1",
+    "version": "9.8.0",
     "titleLang": {
       "en": "WEB server",
       "de": "WEB-Server",
@@ -16,6 +16,19 @@
       "zh-cn": "Web服务器"
     },
     "news": {
+      "9.8.0": {
+        "en": "Added the settings *Ping interval* and *Ping timeout* of the integrated socket.io (defaults unchanged: 120000/30000 ms), see ioBroker/socketio-package#25\nRemoved the unused service worker code of the frontends (`process.env` in the browser)\nUpdated packages",
+        "de": "*Ping-Intervall* und *Ping-Timeout* für Socket.io hinzugefügt (Standard unverändert: 120000/30000 ms), siehe ioBroker/SocketIO-Paket #25\nUnbenutzter Service-Worker-Code der Frontends entfernt (`process.env` im Browser)\nNeue Pakete",
+        "ru": "Добавлены настройки *Интервал пинга* и *Тайм-аут пинга* интегрированного socket.io (значения по умолчанию без изменений: 120000/30000 мс), см. IOBroker/SocketIO-пакет #25\nУдален неиспользуемый служебный код интерфейсов (`process.env` в браузере)\nОбновленные пакеты",
+        "pt": "Foram adicionados os ajustes *Ping* e *Pingtimeout* do socket.io integrado (o padrão é 120000/30000 ms), veja IOBroker/SocketIO-Package #25\nRemovido o código de service worker não usado dos frontend (`process.env` no navegador)\nPacotes novos",
+        "nl": "De instellingen *Ping interval* en *Ping timeout* van de geïntegreerde socket.io toegevoegd (standaardinstellingen ongewijzigd: 120000/30000 ms), zie IOBroker/Socketio-package #25\nDe ongebruikte servicemedewerkercode van de frontends verwijderd (`process.env` in de browser)\nBijgewerkte pakketten",
+        "fr": "Ajout des paramètres *Intervalle ping* et *Ping timeout* du socket.io intégré (par défaut : 120000/30 000 ms), voir IObroker/SocketIO-Package #25\nLe code de service worker inutilisé a été supprimé sur les frontends (« process.env » dans le navigateur)\nPackages mis à jour",
+        "it": "Aggiunte le impostazioni *Ping interval* e *Ping timeout* del socket.io integrato (default invariato: 120000/30000 ms), vedi IOBroker/SocketIO-Package #25\nRimosso il codice service worker inutilizzato dei frontend (`process.env` nel browser)\nPacchi nuovi",
+        "es": "Se han añadido los ajustes *Intervalo de ping* y *tiempo de espera de ping* del socket.io integrado (los valores por defecto no cambian: 120 000/30 000 ms), consulte IOBroker/SocketIO-Package #25\nSe quitó el código service worker no utilizado de las interfaces (`process.env` en el navegador)\nPaquetes nuevos",
+        "pl": "Dodano ustawienia*Interwał ping* i *Ping timeout* zintegrowanego socket.io (domyślne ustawienia niezmienione: 120000/30000 ms), patrz IOBroker/Socketio-package #25\nUsunięto nieużywany kod pracownika serwisowego z frontendów (`process.env` w przeglądarce)\nZaktualizowane pakiety",
+        "uk": "Додано налаштування *Інтервал пінгу* і *Час очікування пінгу* інтегрованого socket.io (за замовчуванням незмінна: 120000/30000 мс), див. IObroker/SocketIO-package #25\nВилучено невикористаний код службового працівника інтерфейсів (`process.env` у браузері)\nОновлені пакети",
+        "zh-cn": "添加了集成 socket.io 的设置 *Ping 间隔*和 *Ping 超时*（默认值不变：120000/30000 毫秒），参见 iobroker/socketio-Package #25\n删除了前端未使用的服务工作者代码（浏览器中的 “process.env”）\n更新的软件包"
+      },
       "9.7.1": {
         "en": "Fixed: web did not start with \"Cannot find module 'passport'\" (#737)\nImproved authentication\nUpdated packages",
         "de": "Behoben: Web begann nicht mit „Modul 'Pass' nicht gefunden“ (#737)\nBessere Authentifizierung\nNeue Pakete",
@@ -93,19 +106,6 @@
         "pl": "Zmienione rozszerzenie sieci Web nie uruchamia się ponownie za każdym razem: zapis obiektu instancji, który nic nie zmienia, jest ignorowany, a nowo włączone rozszerzenie jest uruchamiane podczas pracy sieci. Rozszerzenie, które ustawia `SupportShotreload`, zostaje zatrzymane i uruchamiane ponownie z nowymi ustawieniami lub po prostu zatrzymane, gdy jest wyłączone - sesje i połączenia gniazdowe wszystkich pozostają. Nowa wersja rozszerzenia nadal uruchamia ponownie sieć. Zobacz [Web-Extensions-HowTo.md] (Rozszerzenia Web-HowTo.md)\nKażde rozszerzenie sieciowe otrzymuje własny router, więc sieć może cofnąć wszystkie swoje trasy, gdy się zatrzyma\nZaktualizowane pakiety",
         "uk": "Змінене веб-розширення більше не перезавантажує веб-сторінку кожного разу: запис об'єкта екземпляра, який нічого не змінює, ігнорується, а нещодавно ввімкнене розширення запускається, поки веб-сайт продовжує працювати. Розширення, яке встановлює `supportsHotReload`, зупиняється і запускається знову з новими налаштуваннями, або просто зупиняється, коли його вимкнено - сеанси та підключення сокетів усіх інших залишаються. Нова версія розширення все ще перезавантажує Інтернет. Див. [Web-розширення-HowTo.md] (Web-розширення-HowTo.md)\nКожне веб-розширення отримує власний маршрутизатор, тому веб-сайт може повернути всі свої маршрути назад, коли він зупиняється\nОновлені пакети",
         "zh-cn": "更改后的 Web 扩展程序不再每次都重新启动 Web：写入任何内容的实例对象的内容都不会被忽略，新启用的扩展程序会在 Web 继续运行的同时启动。设置 “supportShotReload” 的扩展程序会停止并使用其新设置重新启动，或者在禁用时才停止——其他所有人的会话和套接字连接将保持不变。扩展程序的新版本仍会重新启动网页。参见 [网络扩展-Howto.md]（网络扩展-Howto.md）\n每个 Web 扩展都有自己的路由器，因此 Web 可以在停止时恢复所有路由\n更新的软件包"
-      },
-      "9.3.0": {
-        "en": "Web extensions can name paths below their adapter name that they protect themselves (`publicRoutes()`, see [WEB-EXTENSIONS-HOWTO.md](WEB-EXTENSIONS-HOWTO.md)). web hands such requests to the extension in front of its login, so a client with credentials of its own, e.g. an MCP client with the token of the adapter, is no longer refused with 401",
-        "de": "Weberweiterungen können Pfade unter ihrem Adapternamen benennen, die sie selbst schützen (`publicRoutes () `, siehe [Web-Extensions-HowTo.md]). web leitet solche Anfragen an die Erweiterung vor der Anmeldung weiter, sodass ein Client mit eigenen Zugangsdaten, z. B. ein MCP-Client mit dem Adapter-Token, nicht mehr mit 401 abgelehnt wird",
-        "ru": "Веб-расширения могут называть пути ниже имени адаптера, которые они защищают сами (`publicRoutes () `, см. [Web-extensions-howto.md] (Web-extensions-howto.md)). web передает такие запросы расширению перед входом в систему, поэтому клиенту с собственными учетными данными, например клиенту MCP с токеном адаптера, больше не отказывают в выдаче 401",
-        "pt": "As extensões da Web podem nomear caminhos abaixo do nome do adaptador que elas mesmas protegem (`publicRoutes () `, veja [WEB-EXTENSIONS-HOWTO.md]). A web entrega essas solicitações à extensão antes de seu login, então um cliente com credenciais próprias, por exemplo, um cliente MCP com o token do adaptador, não é mais recusado com 401",
-        "nl": "Webextensies kunnen onder de naam van hun adapter paden noemen die ze zelf beschermen (`PublicRoutes () `, zie [Web-extensions-howto.md] (web-extensions-howto.md)). web stuurt dergelijke verzoeken naar de extensie vóór de login, zodat een client met eigen inloggegevens, bijvoorbeeld een MCP-client met het token van de adapter, niet langer wordt geweigerd met 401",
-        "fr": "Les extensions Web peuvent nommer des chemins en dessous du nom de l'adaptateur qu'elles protègent elles-mêmes (`PublicRoutes () `, voir [Web-Extensions-HowTo.md]). Le Web transmet ces demandes à l'extension devant son identifiant, afin qu'un client ayant ses propres informations d'identification, par exemple un client MCP avec le jeton de l'adaptateur, ne soit plus refusé avec 401",
-        "it": "Le estensioni Web possono denominare i percorsi con il nome dell'adattatore che proteggono da sole (`PublicRoutes () `, vedere [Web-Extensions-HowTo.md]). Web passa tali richieste all'estensione prima del suo login, quindi un client con credenziali proprie, ad esempio un client MCP con il token dell'adattatore, non viene più rifiutato con 401",
-        "es": "Las extensiones web pueden nombrar rutas por debajo del nombre del adaptador para protegerse (`PublicRoutes () `, consulte [Web-Extensions-howto.md] (Web-Extensions-howto.md)). web entrega esas solicitudes a la extensión antes de iniciar sesión, por lo que un cliente con sus propias credenciales, por ejemplo, un cliente MCP con el token del adaptador, ya no es rechazado con 401",
-        "pl": "Rozszerzenia internetowe mogą nazywać ścieżki pod nazwą adaptera, którą chronią (`publicRoutes () `, patrz [Web-Extensions-HowTo.md] (Web-Extensions-HowTo.md)). web przekazuje takie żądania do rozszerzenia przed jego loginem, więc klient posiadający własne dane uwierzytelniające, np. klient MCP z tokenem adaptera, nie jest już odrzucane z 401",
-        "uk": "Веб-розширення можуть називати шляхи під назвою адаптера, які вони захищають себе (`PublicRoutes () `, див. [Web-extensions-howto.md] (Web-extensions-howto.md)). web передає такі запити розширенню перед його логіном, тому клієнту з власними обліковими даними, наприклад клієнт MCP з токеном адаптера, більше не відмовляється з 401",
-        "zh-cn": "Web 扩展可以在其适配器名称下方命名路径以保护自己（`publicRoutes () `，参见 [Web-extensions-Howto.md]（Web-extensions-Howto.md））。Web 在扩展程序登录之前将此类请求交给扩展程序，因此拥有自己的凭据的客户端，例如带有适配器令牌的 MCP 客户端，不会再被 401 拒绝"
       }
     },
     "desc": {
