@@ -372,11 +372,15 @@ This is off by default. When enabled:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@AlanSRU) Added the settings *Ping interval* and *Ping timeout* of the integrated socket.io (defaults unchanged: 120000/30000 ms), see ioBroker/socketio-package#25
+* (@GermanBluefox) Removed the unused service worker code of the frontends (`process.env` in the browser)
+* (@GermanBluefox) Updated packages
+
 ### 9.7.1 (2026-11-30)
 * (@GermanBluefox) Fixed: web did not start with "Cannot find module 'passport'" (#737)
 * (@GermanBluefox) Improved authentication
 * (@GermanBluefox) Updated packages
-* (@AlanSRU) Added the settings *Ping interval* and *Ping timeout* of the integrated socket.io (defaults unchanged: 120000/30000 ms), see ioBroker/socketio-package#25
 
 ### 9.7.0 (2026-11-15)
 * (@GermanBluefox) Two-factor authentication with an authenticator app: the login page asks for the code after the password, users with it cannot log in with the password alone (basic authentication, socket)

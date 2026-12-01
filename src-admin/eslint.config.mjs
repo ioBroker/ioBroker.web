@@ -29,6 +29,6 @@ export default [
         },
     },
     {
-        ignores: ['build/**/*', 'node_modules/**/*', 'src/serviceWorker.js', 'vite.config.mjs'],
+        ignores: ['build/**/*', 'node_modules/**/*', 'vite.config.mjs'],
     },
 ];
