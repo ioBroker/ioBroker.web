@@ -372,6 +372,9 @@ This is off by default. When enabled:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) The integrated socket answers `extendObject` (socket-classes 2.13.0, with the same right `object.write` as `setObject`); before, a page calling it waited for ever
+
 ### 9.8.0 (2026-12-01)
 * (@AlanSRU) Added the settings *Ping interval* and *Ping timeout* of the integrated socket.io (defaults unchanged: 120000/30000 ms), see ioBroker/socketio-package#25
 * (@GermanBluefox) Removed the unused service worker code of the frontends (`process.env` in the browser)
