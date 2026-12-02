@@ -606,7 +606,7 @@ export default class IpFilterList extends Component<WhiteListProps, WhiteListSta
                     <CustomCheckbox
                         title="included"
                         attr="whiteListEnabled"
-                        disabled={!!this.props.native.socketio}
+                        disabled={this.props.native.socketio === 'none'}
                         native={native}
                         onChange={(attr, value) =>
                             onChange(attr as string, value, () => {
@@ -620,10 +620,10 @@ export default class IpFilterList extends Component<WhiteListProps, WhiteListSta
                             })
                         }
                     />
-                    {this.props.native.socketio ? (
+                    {this.props.native.socketio === 'none' ? (
                         <span style={styles.warning}>{I18n.t('whitelist_only_with_integrated_socket')}</span>
                     ) : null}
-                    {!this.props.native.socketio && whiteListSettings ? (
+                    {this.props.native.socketio !== 'none' && whiteListSettings ? (
                         <div style={native.whiteListEnabled ? null : styles.displayNone}>
                             <TableContainer
                                 style={{ overflowX: 'visible' }}

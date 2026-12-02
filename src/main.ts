@@ -1,7 +1,7 @@
 import type { Server as HttpServer } from 'node:http';
 import type { Server as HttpsServer } from 'node:https';
 import { existsSync, readFileSync } from 'node:fs';
-import { join, dirname, normalize } from 'node:path';
+import { normalize } from 'node:path';
 import { Buffer } from 'node:buffer';
 import { randomBytes } from 'node:crypto';
 
@@ -16,8 +16,7 @@ import { Strategy as LocalStrategy } from 'passport-local';
 import flash from 'connect-flash';
 
 import { Adapter, EXIT_CODES, commonTools, type AdapterOptions, I18n } from '@iobroker/adapter-core'; // Get common adapter utils
-import { IOSocketClass as IOSocketClassWs } from '@iobroker/ws-server-library';
-import { IOSocketClass as IOSocketClassSocketIo } from '@iobroker/socketio-server';
+import { IOSocketClass } from '@iobroker/ws-server-library';
 import type { SocketSettings, Store, InternalStorageToken } from '@iobroker/socket-classes';
 import { WebServer, checkPublicIP, createOAuth2Server, type OAuth2Model } from '@iobroker/webserver';
 
@@ -382,7 +381,7 @@ function extractPreSetting(obj: Record<string, any>, attr: string): string | num
 
 interface WebStructure {
     server: null | (Server & { __server: WebStructure });
-    io: null | IOSocketClassWs | IOSocketClassSocketIo;
+    io: null | IOSocketClass;
     app: Express | null;
 }
 
@@ -405,8 +404,6 @@ export class WebAdapter extends Adapter {
     /** Namespaces whose files are in {@link cache} and are therefore watched for changes */
     private readonly cachedNamespaces = new Set<string>();
     private ownSocket = false;
-    /** If the socket instance is alive */
-    private socketioAlive = false;
     private lang: ioBroker.Languages = 'en';
     private readonly extensions: Record<
         string,
@@ -556,14 +553,6 @@ export class WebAdapter extends Adapter {
             this.updatePreSettings(obj);
         }
 
-        if (!this.ownSocket && id === this.config.socketio) {
-            // A rejection here has no caller left to report to - it would reach the controller as an
-            // unhandled rejection, which ends the instance just like an uncaught exception does.
-            void this.getSocketUrl(obj as ioBroker.InstanceObject)
-                .then(() => this.log.info(`SocketURL now "${this.socketUrl}"`))
-                .catch(e => this.log.warn(`Cannot read the socket URL: ${e}`));
-        }
-
         // If system language desired => update language
         if (id === 'system.config' && !this.config.language) {
             this.lang = obj?.common?.language || 'en';
@@ -591,16 +580,6 @@ export class WebAdapter extends Adapter {
 
     onStateChange(id: string, state: ioBroker.State | null | undefined): void {
         this.webServer?.io?.publishAll('stateChange', id, state);
-
-        if (!this.ownSocket && id === `${this.config.socketio}.alive`) {
-            if (this.socketioAlive !== !!state?.val) {
-                this.socketioAlive = !!state?.val;
-                // see onObjectChange: an unhandled rejection would end the instance
-                void this.getSocketUrl(undefined, state)
-                    .then(() => this.log.info(`SocketURL now "${this.socketUrl}"`))
-                    .catch(e => this.log.warn(`Cannot read the socket URL: ${e}`));
-            }
-        }
 
         // inform extensions
         Object.keys(this.extensions).forEach(instance => {
@@ -832,16 +811,15 @@ export class WebAdapter extends Adapter {
             (systemConfig?.native?.vendor?.uuidPrefix as string) ||
             (uuid?.native?.uuid?.length > 36 ? uuid!.native.uuid.substring(0, 2) : '');
 
-        // information about connected socket.io adapter
+        // The socket is the integrated one, or none. socket.io and the socket of another instance (ws, socketio)
+        // are no longer supported: such a setting of an older version gets the integrated socket.
         if (this.config.socketio?.startsWith('system.adapter.')) {
-            await this.getSocketUrl();
-            // Listen for changes
-            await this.subscribeForeignObjectsAsync(this.config.socketio);
-            await this.subscribeForeignStatesAsync(`${this.config.socketio}.alive`);
-        } else {
-            this.socketUrl = this.config.socketio;
-            this.ownSocket = this.socketUrl !== 'none';
+            this.log.warn(
+                `The socket of "${this.config.socketio.replace('system.adapter.', '')}" is no longer used: web uses its own socket now`,
+            );
         }
+        this.ownSocket = this.config.socketio !== 'none';
+        this.socketUrl = this.ownSocket ? '' : 'none';
 
         // Read language
         if (this.config.language) {
@@ -1637,7 +1615,8 @@ export class WebAdapter extends Adapter {
             `var socketSession = "";`,
             `window._authIoBroker = ${this.config.auth};`,
             `window.sysLang = "${this.lang}";`,
-            `window.socketForceWebSockets = ${this.config.forceWebSockets ? 'true' : 'false'};`,
+            // only for socket.io, no longer supported; kept, because older pages read it
+            'window.socketForceWebSockets = false;',
         ];
         Object.values(this.webPreSettings).forEach(preSetting => {
             if (preSetting) {
@@ -2061,50 +2040,17 @@ export class WebAdapter extends Adapter {
                 res.status(200).send(this.socketIoFile);
                 return;
             }
-            // if used internal socket io, so deliver @iobroker/ws
-            if (
-                (!this.config.socketio && this.config.usePureWebSockets) ||
-                this.config.socketio.startsWith('system.adapter.ws.')
-            ) {
-                let file: string;
+            // The socket is always the integrated one with pure web sockets (socket.io is no longer supported):
+            // its client @iobroker/ws, which has the API of socket.io, is delivered under the old name
+            try {
                 // If debug version stored
-                if (existsSync(`${__dirname}/${wwwDir}/lib/js/ws.js`)) {
-                    file = `${__dirname}/${wwwDir}/lib/js/ws.js`;
-                } else {
-                    file = require.resolve('@iobroker/ws-server-library/socket.io.js');
-                }
+                const file = existsSync(`${__dirname}/${wwwDir}/lib/js/ws.js`)
+                    ? `${__dirname}/${wwwDir}/lib/js/ws.js`
+                    : require.resolve('@iobroker/ws-server-library/socket.io.js');
                 this.socketIoFile = readFileSync(file);
-            } else {
-                // try to get a file from iobroker.socketio adapter
-                let file: string | undefined;
-                try {
-                    file = require.resolve('@iobroker/socketio-server/socket.io.js');
-                } catch {
-                    // ignore
-                }
-
-                if (file && existsSync(file)) {
-                    this.socketIoFile = readFileSync(file);
-                } else {
-                    try {
-                        // try to get socket.io-client
-                        const dir = require.resolve('socket.io-client');
-                        const fileDir = join(dirname(dir), '../build/');
-                        if (existsSync(`${fileDir}socket.io.min.js`)) {
-                            this.socketIoFile = readFileSync(`${fileDir}socket.io.min.js`);
-                        } else {
-                            this.socketIoFile = readFileSync(`${fileDir}socket.io.js`);
-                        }
-                    } catch {
-                        try {
-                            // if nothing works, read stored in a web file
-                            this.socketIoFile = readFileSync(`${__dirname}/${wwwDir}/lib/js/socket.io.js`);
-                        } catch (e) {
-                            this.log.error(`Cannot read socket.io.js: ${e}`);
-                            this.socketIoFile = false;
-                        }
-                    }
-                }
+            } catch (e) {
+                this.log.error(`Cannot read socket.io.js: ${e}`);
+                this.socketIoFile = false;
             }
 
             if (this.socketIoFile) {
@@ -2199,29 +2145,6 @@ export class WebAdapter extends Adapter {
             const list = await this.getFoldersOfObject((query.adapter || '').toString());
             res.json({ result: list });
         }
-    }
-
-    async getSocketUrl(obj?: ioBroker.InstanceObject, state?: ioBroker.State | null): Promise<void> {
-        if (this.config.socketio?.startsWith('system.adapter.')) {
-            const socketInstance: ioBroker.InstanceObject | undefined =
-                obj ||
-                ((await this.getForeignObjectAsync(this.config.socketio)) as ioBroker.InstanceObject | undefined) ||
-                undefined;
-
-            if (socketInstance?.common && !socketInstance.common.enabled) {
-                state ||= await this.getForeignStateAsync(`${this.config.socketio}.alive`);
-                this.socketioAlive = !!state?.val;
-                if (state?.val) {
-                    this.socketUrl = `:${socketInstance.native.port}`;
-                    return;
-                }
-            } else if (socketInstance?.common?.enabled && socketInstance.native) {
-                this.socketUrl = `:${socketInstance.native.port}`;
-                return;
-            }
-        }
-
-        this.socketUrl = '';
     }
 
     async modifyIndexHtml(html: string): Promise<string> {
@@ -2703,7 +2626,8 @@ export class WebAdapter extends Adapter {
                         next();
                     }
                 });
-            } else if (this.config.socketio || this.common!.loglevel === 'debug') {
+            } else if (this.common!.loglevel === 'debug') {
+                // (before also for the socket of another instance, which is no longer supported)
                 // Enable CORS
                 this.webServer.app.use((req, res, next) => {
                     res.header('Access-Control-Allow-Origin', req.headers.origin || '*');
@@ -3781,34 +3705,20 @@ export class WebAdapter extends Adapter {
             socketSettings.secret = this.secret;
             socketSettings.language = this.config.language;
 
-            // Used only for socket.io
-            socketSettings.forceWebSockets = !!this.config.forceWebSockets;
-            // Used only for socket.io
-            socketSettings.compatibilityV2 = this.config.compatibilityV2 !== false;
-
             // The socket server counts the subscriptions of its clients and gives a pattern up when the last
             // of them is gone - not knowing whether web or an extension still needs it
             const socketAdapter = this.subscriptions.adapterFor('socket').adapter;
             try {
-                if (this.config.usePureWebSockets) {
-                    this.webServer.io = new IOSocketClassWs(
-                        this.webServer.server,
-                        socketSettings,
-                        socketAdapter,
-                        this.store!,
-                        this.checkUser,
-                    );
-                } else {
-                    this.webServer.io = new IOSocketClassSocketIo(
-                        this.webServer.server,
-                        socketSettings,
-                        socketAdapter,
-                        this.store!,
-                        this.checkUser,
-                    );
-                }
+                // pure web sockets; socket.io is no longer supported
+                this.webServer.io = new IOSocketClass(
+                    this.webServer.server,
+                    socketSettings,
+                    socketAdapter,
+                    this.store!,
+                    this.checkUser,
+                );
             } catch (err) {
-                this.log.error('Initialization of integrated socket.io failed. Please reinstall the web adapter.');
+                this.log.error('Initialization of the integrated socket failed. Please reinstall the web adapter.');
                 if (err.message) {
                     this.log.error(`ERROR: ${err.message}`);
                     this.log.error(err.stack);

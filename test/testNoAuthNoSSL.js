@@ -57,10 +57,10 @@ describe('Test WEB', function () {
             config.native.showFolderIndex = true;
             config.native.certPublic = 'defaultPublic';
             config.native.certPrivate = 'defaultPrivate';
-            // integrated socket.io instead of pure web sockets (testNoAuthSSL keeps them), to check its ping
+            // settings of an older version: the socket of a socketio instance, socket.io instead of pure web
+            // sockets. Both are no longer supported, web has to use its integrated socket anyway.
+            config.native.socketio = 'system.adapter.socketio.0';
             config.native.usePureWebSockets = false;
-            config.native.pingInterval = 10000;
-            config.native.pingTimeout = '5000'; // admin may store a string
 
             await setup.setAdapterConfig(config.common, config.native);
 
@@ -79,13 +79,61 @@ describe('Test WEB', function () {
 
     initTests();
 
-    it('Test WEB: integrated socket.io uses the configured ping', async () => {
-        // the handshake of socket.io 2 (EIO 3) announces the ping settings of the server
-        const res = await fetch('http://127.0.0.1:18802/socket.io/?EIO=3&transport=polling');
-        const text = await res.text();
-        const handshake = JSON.parse(text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1));
-        if (handshake.pingInterval !== 10000 || handshake.pingTimeout !== 5000) {
-            throw new Error(`Unexpected ping settings: ${handshake.pingInterval} / ${handshake.pingTimeout}`);
+    it('Test WEB: the setting of an older version for another socket gives the integrated one', async () => {
+        const info = await (await fetch('http://127.0.0.1:18802/_socket/info.js')).text();
+        if (!info.includes('var socketUrl = "";')) {
+            throw new Error(`The page is sent to another socket: ${info}`);
+        }
+    });
+
+    it('Test WEB: the integrated socket is pure web sockets and answers extendObject', async function () {
+        this.timeout(20000);
+        // the client the pages load: @iobroker/ws with the API of socket.io, it runs in Node too
+        const res = await fetch('http://127.0.0.1:18802/socket.io/socket.io.js');
+        if (res.status !== 200) {
+            throw new Error(`socket.io.js: ${res.status}`);
+        }
+        const code = await res.text();
+        if (!code.includes('ioBroker WebSockets')) {
+            throw new Error('socket.io.js is not the client of the pure web sockets');
+        }
+        new Function(code)();
+
+        const socket = globalThis.io.connect('ws://127.0.0.1:18802/', { name: 'test' });
+        socket.log = { debug: () => {}, warn: () => {}, error: () => {} };
+        const emit = (command, ...args) =>
+            new Promise((resolve, reject) => {
+                const timer = setTimeout(() => reject(new Error(`No answer to "${command}"`)), 5000);
+                socket.emit(command, ...args, (...answer) => {
+                    clearTimeout(timer);
+                    resolve(answer);
+                });
+            });
+        try {
+            await new Promise((resolve, reject) => {
+                const timer = setTimeout(() => reject(new Error('No connection to the integrated socket')), 5000);
+                socket.on('connect', () => {
+                    clearTimeout(timer);
+                    resolve();
+                });
+            });
+            const id = 'web.0.testExtend';
+            await objects.setObjectAsync(id, {
+                type: 'state',
+                common: { name: 'old', type: 'string', role: 'state', read: true, write: true },
+                native: {},
+            });
+            // before socket-classes 2.13 only the socket of admin answered extendObject
+            const [error] = await emit('extendObject', id, { common: { desc: 'extended' } });
+            if (error) {
+                throw new Error(`extendObject: ${error}`);
+            }
+            const obj = await objects.getObjectAsync(id);
+            if (obj.common.desc !== 'extended' || obj.common.name !== 'old') {
+                throw new Error(`Not extended: ${JSON.stringify(obj.common)}`);
+            }
+        } finally {
+            socket.destroy();
         }
     });
 

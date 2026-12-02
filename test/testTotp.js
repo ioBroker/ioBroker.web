@@ -104,7 +104,6 @@ describe('Two-factor authentication (TOTP)', function () {
                         port: webPort,
                         secure: false,
                         cache: false,
-                        usePureWebSockets: false,
                         loginOauth2: false,
                     };
                     await setup.setAdapterConfig(config.common, config.native);

@@ -135,7 +135,6 @@ async function startWeb(port, native) {
                     port,
                     secure: false,
                     cache: false,
-                    usePureWebSockets: false,
                     ssoActive: true,
                     oidcIssuer: issuer,
                     oidcClientId: clientId,

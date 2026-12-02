@@ -193,7 +193,6 @@
     "certChained": "",
     "certPrivate": "",
     "certPublic": "",
-    "compatibilityV2": true,
     "cookieSameSiteNone": false,
     "defaultRedirect": "",
     "defaultUser": "admin",
@@ -201,9 +200,6 @@
     "disableFilesObjects": false,
     "disableStates": false,
     "disableObjects": false,
-    "forceWebSockets": false,
-    "pingInterval": 120000,
-    "pingTimeout": 30000,
     "http2": true,
     "language": "",
     "loadingBackgroundColor": "",
@@ -230,7 +226,6 @@
     "startDisabledExtensions": false,
     "staticAssetCacheMaxAge": 60,
     "ttl": 3600,
-    "usePureWebSockets": true,
     "whiteListEnabled": false
   },
   "protectedNative": [

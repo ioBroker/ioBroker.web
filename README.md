@@ -15,15 +15,13 @@ Web server on the base of Node.js and express to read the files from ioBroker DB
 **This adapter uses Sentry libraries to automatically report exceptions and code errors to the developers.** 
 For more details and for information how to disable the error reporting see [Sentry-Plugin Documentation](https://github.com/ioBroker/plugin-sentry#plugin-sentry)! Sentry reporting is used starting with js-controller 3.0.
 
-## Tuning Web-Sockets
-On some web-sockets clients, there is a performance problem with communication. 
-Sometimes this issue is due to the fallback of socket.io communication on a long polling mechanism.
-You can set the option *Force Web-Sockets* to force using only web-sockets transport.
+## Socket
+Pages such as vis talk to ioBroker over the integrated socket of web, with pure web sockets. Its client is
+delivered as `/socket.io/socket.io.js` and has the API of socket.io, so pages written for socket.io keep working.
 
-*Ping interval* and *Ping timeout* (in ms, default 120000 and 30000) of the integrated socket.io define how fast a lost connection is detected.
-With the defaults, a client may show frozen values for up to 2.5 minutes after the server is gone, e.g. after a failover to another host.
-Smaller values (e.g. 10000 and 5000) detect it sooner, at the cost of one ping per client per interval. Values below 1000 ms are raised to 1000 ms.
-If web uses a socketio instance instead, set them there.
+socket.io and the socket of another instance (ws, socketio) are no longer supported. An instance that was set to
+one of them uses the integrated socket after the update and says so with a warning in the log. The setting *Socket*
+can only switch the socket off (*none*).
 
 ## Let's Encrypt Certificates
 Read [here](https://github.com/ioBroker/ioBroker.admin#lets-encrypt-certificates)
@@ -372,6 +370,10 @@ This is off by default. When enabled:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Breaking change: socket.io is no longer supported. The socket is always the integrated one with pure web sockets (or none); the choice of socket.io, of a ws or socketio instance and the settings *Force Web-Sockets*, *Ping interval* and *Ping timeout* are removed. An instance set to another socket uses the integrated one and warns in the log
+* (@GermanBluefox) The permissive CORS headers that came with the socket of another instance are gone; CORS is set in the tab *CORS* (and still in the log level debug)
+
 ### 9.8.1 (2026-12-02)
 * (@GermanBluefox) The integrated socket answers `extendObject` (socket-classes 2.13.0, with the same right `object.write` as `setObject`); before, a page calling it waited for ever
 

@@ -82,12 +82,17 @@ interface OptionsState {
         type: 'public' | 'private' | 'chained';
     }[];
     usersOptions: Record<string, any>[];
-    socketioOptions: { title: string; value: string }[];
     openModal: boolean;
     ready: boolean;
     confirmSocketIO: boolean;
-    confirmValue: `system.adapter.${string}.${number}` | '';
+    confirmValue: OptionsProps['native']['socketio'];
 }
+
+/** The socket is the integrated one (pure web sockets) or none: socket.io and the socket of another instance are no longer supported */
+const SOCKET_OPTIONS = [
+    { title: 'nothing', value: 'none' },
+    { title: 'built_in', value: '_' },
+];
 
 export default class Options extends Component<OptionsProps, OptionsState> {
     constructor(props: OptionsProps) {
@@ -97,10 +102,6 @@ export default class Options extends Component<OptionsProps, OptionsState> {
             ipAddressOptions: [],
             certificatesOptions: [],
             usersOptions: [],
-            socketioOptions: [
-                { title: I18n.t('nothing'), value: 'none' },
-                { title: I18n.t('built_in'), value: '_' },
-            ],
             openModal: false,
             ready: false,
             confirmSocketIO: false,
@@ -110,23 +111,7 @@ export default class Options extends Component<OptionsProps, OptionsState> {
 
     async componentDidMount(): Promise<void> {
         const host = this.props.common.host;
-        const { socketioOptions } = this.state;
-        let state = await this.props.socket.getAdapterInstances('socketio');
-        const wsInstances = await this.props.socket.getAdapterInstances('ws');
-        if (wsInstances) {
-            state = state.concat(wsInstances);
-        }
-
-        const newState: Partial<OptionsState> = {
-            ready: true,
-            socketioOptions: [
-                ...socketioOptions,
-                ...state.map(({ _id, common: { name } }) => ({
-                    title: `${name} [${name}.${_id.split('.').pop()}]`,
-                    value: _id,
-                })),
-            ],
-        };
+        const newState: Partial<OptionsState> = { ready: true };
         const IPs4 = await this.props.socket.getHostByIp(host);
         const ips: { title: string; value: string }[] = [];
         IPs4.forEach(ip => {
@@ -214,8 +199,7 @@ export default class Options extends Component<OptionsProps, OptionsState> {
 
     render(): React.JSX.Element {
         const { instance, common, native, onLoad, onChange } = this.props;
-        const { certificatesOptions, ipAddressOptions, usersOptions, openModal, toast, socketioOptions, ready } =
-            this.state;
+        const { certificatesOptions, ipAddressOptions, usersOptions, openModal, toast, ready } = this.state;
 
         if (!ready) {
             return <LinearProgress />;
@@ -511,12 +495,12 @@ export default class Options extends Component<OptionsProps, OptionsState> {
                             <CustomSelect
                                 title="socket"
                                 attr="socketio"
-                                noTranslate
-                                options={socketioOptions}
+                                options={SOCKET_OPTIONS}
                                 style={{ marginTop: 10 }}
-                                native={native}
+                                // the socket of another instance (older versions) is the integrated one now
+                                native={{ ...native, socketio: native.socketio === 'none' ? 'none' : '' }}
                                 onChange={(attr, value, cb): void => {
-                                    if (value && native.whiteListEnabled) {
+                                    if (value === 'none' && native.whiteListEnabled) {
                                         this.setState({ confirmSocketIO: true, confirmValue: value });
                                     } else {
                                         onChange(attr, value, cb);
@@ -524,88 +508,6 @@ export default class Options extends Component<OptionsProps, OptionsState> {
                                 }}
                                 themeType={this.props.themeType}
                             />
-                            {!native.socketio ? (
-                                <InfoBox
-                                    type="info"
-                                    closeable
-                                    storeId="web.usePureWebSockets"
-                                >
-                                    {I18n.t('usePureWebSockets_info')
-                                        .split('\n')
-                                        .map((item, i) => (
-                                            <div key={i}>{item}</div>
-                                        ))}
-                                </InfoBox>
-                            ) : null}
-                            {!native.socketio ? (
-                                <CustomCheckbox
-                                    title="usePureWebSockets"
-                                    attr="usePureWebSockets"
-                                    style={{ marginTop: 10 }}
-                                    native={native}
-                                    onChange={onChange}
-                                />
-                            ) : null}
-                            {(!native.socketio || native.socketio.startsWith('system.adapter.socket')) &&
-                            !native.usePureWebSockets ? (
-                                <InfoBox
-                                    type="info"
-                                    closeable
-                                    storeId="web.forceWebSockets"
-                                >
-                                    {I18n.t('forceWebSockets_info')
-                                        .split('\n')
-                                        .map((item, i) => (
-                                            <div key={i}>{item}</div>
-                                        ))}
-                                </InfoBox>
-                            ) : null}
-                            {(!native.socketio || native.socketio.startsWith('system.adapter.socket')) &&
-                            !native.usePureWebSockets ? (
-                                <CustomCheckbox
-                                    title="web_sockets"
-                                    help={
-                                        native.socketio?.startsWith('system.adapter.socket')
-                                            ? I18n.t('Same settings must be set in socketio instance')
-                                            : ''
-                                    }
-                                    attr="forceWebSockets"
-                                    style={{
-                                        marginTop: 10,
-                                    }}
-                                    native={native}
-                                    onChange={onChange}
-                                />
-                            ) : null}
-                            {!native.socketio && !native.usePureWebSockets ? (
-                                <InfoBox
-                                    type="info"
-                                    closeable
-                                    storeId="web.ping"
-                                >
-                                    {I18n.t('ping_info')}
-                                </InfoBox>
-                            ) : null}
-                            {!native.socketio && !native.usePureWebSockets ? (
-                                <div>
-                                    <CustomInput
-                                        title="ping_interval"
-                                        attr="pingInterval"
-                                        type="number"
-                                        style={{ marginTop: 10, marginRight: 20 }}
-                                        native={native}
-                                        onChange={onChange}
-                                    />
-                                    <CustomInput
-                                        title="ping_timeout"
-                                        attr="pingTimeout"
-                                        type="number"
-                                        style={{ marginTop: 10 }}
-                                        native={native}
-                                        onChange={onChange}
-                                    />
-                                </div>
-                            ) : null}
                         </Box>
                         <Box
                             component="div"

@@ -71,7 +71,7 @@ Three independent Vite + React apps, each with their own `package.json` and `nod
 - **Express 5** with compression, body-parser, cookie-parser middleware
 - **Passport.js** with LocalStrategy for authentication
 - **express-session** with custom ioBroker Store
-- **WebSocket** via `iobroker.socketio` or `iobroker.ws` (configurable)
+- **WebSocket**: always the integrated socket of `@iobroker/ws-server-library` (pure web sockets, or none with `socketio: 'none'`); socket.io and the socket of another instance are no longer supported, an older setting for one gets the integrated socket
 - **`@iobroker/webserver`** handles SSL, Let's Encrypt, OAuth2
 
 ### Key Routes

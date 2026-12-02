@@ -21,7 +21,7 @@ interface CustomCheckboxProps {
 export function CustomCheckbox(props: CustomCheckboxProps): React.JSX.Element {
     const { title, attr, style, native, sx, onChange, table, checked, disabled, help } = props;
     let value = table ? checked : native[attr];
-    if (attr === 'whiteListEnabled' && native.socketio) {
+    if (attr === 'whiteListEnabled' && native.socketio === 'none') {
         value = false;
     }
 

@@ -111,7 +111,6 @@ export interface WebAdapterConfig {
     certChained: string;
     certPrivate: string;
     certPublic: string;
-    compatibilityV2: boolean;
     defaultRedirect: string;
     defaultUser: string; // without 'system.user.'
     disableExtensions: boolean;
@@ -119,11 +118,6 @@ export interface WebAdapterConfig {
     disableStates: boolean;
     disableObjects: boolean;
     doNotCheckPublicIP: boolean;
-    forceWebSockets: boolean;
-    /** Interval in ms between the pings of the integrated socket.io server (default 120000) */
-    pingInterval: number | string;
-    /** Time in ms to wait for the answer to a ping before the connection is closed (default 30000) */
-    pingTimeout: number | string;
     /**
      * Speak HTTP/2, with HTTP/1.1 as fallback for clients that do not offer it. Has an effect only with
      * {@link secure}: browsers use HTTP/2 over TLS only. Enabled by default; switch it off to stay with HTTP/1.1.
@@ -167,12 +161,16 @@ export interface WebAdapterConfig {
     rootPath: string;
     secure: boolean;
     showFolderIndex: boolean;
-    socketio: `system.adapter.${string}.${number}` | '';
+    /**
+     * `'none'`: no socket; `''`: the integrated socket (pure web sockets). The socket of another instance
+     * (`system.adapter.ws.N`, `system.adapter.socketio.N`) and socket.io are no longer supported: such a value of
+     * an older version counts as `''`.
+     */
+    socketio: '' | 'none' | `system.adapter.${string}.${number}`;
     showAdminInstances: boolean;
     startDisabledExtensions: boolean;
     staticAssetCacheMaxAge: number | string;
     ttl: number | string;
-    usePureWebSockets: boolean;
     userListEnabled: boolean;
     userListSettings: {
         users: `system.user.${string}`[];

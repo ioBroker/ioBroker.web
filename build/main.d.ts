@@ -27,8 +27,6 @@ export declare class WebAdapter extends Adapter {
     /** Namespaces whose files are in {@link cache} and are therefore watched for changes */
     private readonly cachedNamespaces;
     private ownSocket;
-    /** If the socket instance is alive */
-    private socketioAlive;
     private lang;
     private readonly extensions;
     /**
@@ -288,7 +286,6 @@ export declare class WebAdapter extends Adapter {
     isInWhiteList(req: Request | string): string;
     getFoldersOfObject(path: string | undefined): Promise<string[]>;
     processReadFolders(req: Request, res: Response): Promise<void>;
-    getSocketUrl(obj?: ioBroker.InstanceObject, state?: ioBroker.State | null): Promise<void>;
     modifyIndexHtml(html: string): Promise<string>;
     /**
      * Turns the command a visu app writes into states of its own - the job the cloud adapter does
