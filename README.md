@@ -370,7 +370,7 @@ This is off by default. When enabled:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 10.0.0 (2026-12-02)
 * (@GermanBluefox) Breaking change: socket.io is no longer supported. The socket is always the integrated one with pure web sockets (or none); the choice of socket.io, of a ws or socketio instance and the settings *Force Web-Sockets*, *Ping interval* and *Ping timeout* are removed. An instance set to another socket uses the integrated one and warns in the log
 * (@GermanBluefox) The permissive CORS headers that came with the socket of another instance are gone; CORS is set in the tab *CORS* (and still in the log level debug)
 
@@ -390,10 +390,6 @@ This is off by default. When enabled:
 ### 9.7.0 (2026-11-15)
 * (@GermanBluefox) Two-factor authentication with an authenticator app: the login page asks for the code after the password, users with it cannot log in with the password alone (basic authentication, socket)
 * (@GermanBluefox) Updated `@iobroker/webserver` to 3.5.0 and `@iobroker/socket-classes` to 2.11.0 (two-factor authentication)
-
-### 9.6.0 (2026-11-13)
-* (@matthiasnissen) Added optional single sign-on with OpenID Connect for users that are linked in the admin adapter. It cannot be used together with the user list
-* (@GermanBluefox) Updated `@iobroker/webserver` to 3.4.1: a disabled user cannot sign in with single sign-on, like with a password (apart from `admin`)
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

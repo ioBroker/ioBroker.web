@@ -1,6 +1,6 @@
 {
   "name": "iobroker.web",
-  "version": "9.8.1",
+  "version": "10.0.0",
   "description": "ioBroker simple web Adapter",
   "author": {
     "name": "bluefox",
