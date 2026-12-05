@@ -370,7 +370,7 @@ This is off by default. When enabled:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 10.0.1 (2026-12-05)
 * (@GermanBluefox) Fixed: vis-2 and other pages stayed on their loading screen in Safari before 16.4 (iPads and iPhones with iOS/iPadOS 15 and older) since 10.0.0. The delivered socket client `socket.io.js` contained a class static block, which these browsers cannot parse (ws-server-library 5.0.12, #750)
 
 ### 10.0.0 (2026-12-02)
@@ -389,10 +389,6 @@ This is off by default. When enabled:
 * (@GermanBluefox) Fixed: web did not start with "Cannot find module 'passport'" (#737)
 * (@GermanBluefox) Improved authentication
 * (@GermanBluefox) Updated packages
-
-### 9.7.0 (2026-11-15)
-* (@GermanBluefox) Two-factor authentication with an authenticator app: the login page asks for the code after the password, users with it cannot log in with the password alone (basic authentication, socket)
-* (@GermanBluefox) Updated `@iobroker/webserver` to 3.5.0 and `@iobroker/socket-classes` to 2.11.0 (two-factor authentication)
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
