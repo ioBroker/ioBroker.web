@@ -370,7 +370,7 @@ This is off by default. When enabled:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 10.0.2 (2026-12-05)
 * (@GermanBluefox) Fixed: long requests over the socket, such as the export of a large vis-2 project, ended after 30 seconds with "timeout", and the export stopped without a message. The server now reports every 5 seconds the requests that are still being worked on, and the browser keeps waiting for them, up to 10 minutes (ws-server-library 5.1.0, ioBroker/ioBroker.vis-2#760)
 
 ### 10.0.1 (2026-12-05)
@@ -386,11 +386,6 @@ This is off by default. When enabled:
 ### 9.8.0 (2026-12-01)
 * (@AlanSRU) Added the settings *Ping interval* and *Ping timeout* of the integrated socket.io (defaults unchanged: 120000/30000 ms), see ioBroker/socketio-package#25
 * (@GermanBluefox) Removed the unused service worker code of the frontends (`process.env` in the browser)
-* (@GermanBluefox) Updated packages
-
-### 9.7.1 (2026-11-30)
-* (@GermanBluefox) Fixed: web did not start with "Cannot find module 'passport'" (#737)
-* (@GermanBluefox) Improved authentication
 * (@GermanBluefox) Updated packages
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)

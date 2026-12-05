@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "web",
-    "version": "10.0.1",
+    "version": "10.0.2",
     "titleLang": {
       "en": "WEB server",
       "de": "WEB-Server",
@@ -16,6 +16,19 @@
       "zh-cn": "Web服务器"
     },
     "news": {
+      "10.0.2": {
+        "en": "Fixed: long requests over the socket, such as the export of a large vis-2 project, ended after 30 seconds with \"timeout\", and the export stopped without a message. The server now reports every 5 seconds the requests that are still being worked on, and the browser keeps waiting for them, up to 10 minutes (ws-server-library 5.1.0, ioBroker/ioBroker.vis-2#760)",
+        "de": "Behoben: Lange Anfragen per Socket, wie der Export eines großen Vis-2-Projekts, endeten nach 30 Sekunden mit „Timeout“ und der Export stoppte ohne Meldung. Der Server meldet jetzt alle 5 Sekunden Anfragen, an denen noch gearbeitet wird, und der Browser wartet bis zu 10 Minuten (ws-server-library 5.1.0, ioBroker/ioBroker.vis-2 #760)",
+        "ru": "Исправлено: длительные запросы через сокет, такие как экспорт большого проекта vis-2, завершались через 30 секунд с «тайм-аутом», и экспорт прекращался без сообщения. Теперь сервер каждые 5 секунд сообщает о запросах, над которыми все еще ведется работа, а браузер ожидает их до 10 минут (ws-server-library 5.1.0, IOBroker/IOBroker.vis-2 #760)",
+        "pt": "Corrigido: solicitações longas pelo soquete, como a exportação de um grande projeto vis-2, terminavam em 30 segundos e paravam sem mensagem. Agora, o servidor relata a cada 5 segundos as solicitações em andamento e o navegador as espera por até 10 minutos (ws-server-library 5.1.0, IObroker/IObroker.vis-2 #760)",
+        "nl": "Opgelost: lange aanvragen via de socket, zoals de export van een groot Vis-2-project, eindigden na 30 seconden met een „time-out”, en de export stopte zonder een bericht. De server meldt nu elke 5 seconden de aanvragen waaraan nog wordt gewerkt, en de browser blijft hierop wachten, tot wel 10 minuten (ws-server-library 5.1.0, IOBroker/IOBroker.Vis-2 #760)",
+        "fr": "Corrigé : les longues requêtes via socket, comme l'export d'un gros projet Vis-2, se terminaient au bout de 30 secondes avec « timeout », et l'export s'arrêtait sans message. Le serveur signale désormais toutes les 5 secondes les demandes en cours de traitement, et le navigateur les attend, jusqu'à 10 minutes (ws-server-library 5.1.0, IObroker/IObroker.vis-2 #760)",
+        "it": "Risolto: le lunghe richieste sul socket, come l'esportazione di un grande progetto vis-2, terminavano dopo 30 secondi con «timeout». Il server ora segnala ogni 5 secondi le richieste ancora in corso e il browser le attende, fino a 10 minuti (ws-server-library 5.1.0, IOBroker/IOBroker.vis-2 #760)",
+        "es": "Corregido: las solicitudes largas por socket, como la exportación de un proyecto grande de vis-2, terminaban a los 30 segundos con un «tiempo de espera» y la exportación se detiene sin mensaje. El servidor informa ahora cada 5 segundos de las solicitudes en las que aún se está trabajando y el navegador las espera, hasta 10 minutos (ws-server-library 5.1.0, IOBroker/IOBroker.vis-2 #760)",
+        "pl": "Naprawiono: długie żądania przez gniazdo, takie jak eksport dużego projektu vis-2, kończyły się po 30 sekundach z „timeout”, a eksport zatrzymał się bez wiadomości. Serwer zgłasza teraz co 5 sekund żądania, nad którymi nadal pracujemy, a przeglądarka czeka na nie, do 10 minut (ws-server-library 5.1.0, iOBroker/iOBroker.vis-2 #760)",
+        "uk": "Виправлено: довгі запити через сокет, такі як експорт великого проекту vis-2, закінчилися через 30 секунд з «тайм-аутом», а експорт припинився без повідомлення. Тепер сервер кожні 5 секунд повідомляє про запити, над якими все ще працюють, а браузер продовжує їх чекати, до 10 хвилин (ws-server-library 5.1.0, ioBroker/ioBroker.vis-2 #760)",
+        "zh-cn": "修复：套接字上的长请求，例如大型vis-2项目的导出，在30秒后以 “超时” 结束，并且导出在没有消息的情况下停止。现在，服务器每 5 秒报告一次仍在处理的请求，浏览器会一直等待这些请求，最长 10 分钟（ws-server-library 5.1.0，iobroker/iobroker.vis-2 #760）"
+      },
       "10.0.1": {
         "en": "Fixed: vis-2 and other pages stayed on their loading screen in Safari before 16.4 (iPads and iPhones with iOS/iPadOS 15 and older) since 10.0.0. The delivered socket client `socket.io.js` contained a class static block, which these browsers cannot parse (ws-server-library 5.0.12, #750)",
         "de": "Behoben: Vis-2 und andere Seiten blieben in Safari vor 16.4 (iPads und iPhones mit iOS/iPadOS 15 und älter) seit 10.0.0 auf Ladebildschirm. Der mitgelieferte Socket-Client `socket.io.js` enthielt Static-Block, den Browser nicht parsen können (ws-Serverlibrary 5.0.12, #750)",
@@ -93,19 +106,6 @@
         "pl": "Uwierzytelnianie dwuskładnikowe za pomocą aplikacji uwierzytelniającej: strona logowania prosi o kod po hasle, użytkownicy z nim nie mogą zalogować się za pomocą samego hasła (uwierzytelnianie podstawowe, gniazdo)\nZaktualizowano `@iobroker /webserver` do wersji 3.5.0 i `@iobroker /socket-classes` do 2.11.0 (uwierzytelnianie dwuskładnikowe)",
         "uk": "Двофакторна аутентифікація за допомогою програми аутентифікатора: сторінка входу запитує код після пароля, користувачі з ним не можуть увійти лише за допомогою пароля (базова аутентифікація, сокет)\nОновлено `@iobroker /веб-сервер` до 3.5.0 і `@iobroker /socket-classes` до 2.11.0 (двофакторна автентифікація)",
         "zh-cn": "使用身份验证器应用程序进行双重身份验证：登录页面要求输入密码后面的代码，使用该密码的用户无法仅使用密码（基本身份验证、套接字）登录\n将 @iobroker /webserver 更新到 3.5.0，将 @iobroker /socket-classes 更新到 2.11.0（双因素身份验证）"
-      },
-      "9.6.0": {
-        "en": "Added optional single sign-on with OpenID Connect for users that are linked in the admin adapter. It cannot be used together with the user list\nUpdated `@iobroker/webserver` to 3.4.1: a disabled user cannot sign in with single sign-on, like with a password (apart from `admin`)",
-        "de": "Optionales SSO mit OpenID Connect für im Admin-Adapter verknüpfte Nutzer hinzugefügt. Passt nicht zur Benutzerliste\n`@iobroker /webserver` auf 3.4.1 aktualisiert: Ein deaktivierter Nutzer kann sich nicht mit Passwort anmelden (außer `admin`)",
-        "ru": "Добавлена опциональная система единого входа с OpenID Connect для пользователей, подключенных к адаптеру администратора. Его нельзя использовать вместе со списком пользователей\nОбновлено «@iobroker /webserver» до версии 3.4.1: пользователь с ограниченными возможностями не может войти в систему с помощью единого входа, например, с паролем (кроме `admin`)",
-        "pt": "Foi adicionado o logon único opcional com o OpenID Connect para usuários vinculados ao admin. Não pode ser usado com a lista de usuários\nAtualizado `@iobroker /webserver` para 3.4.1: um usuário desativado não pode entrar com logon único, como com senha (além de `admin`)",
-        "nl": "Optionele eenmalige aanmelding met OpenID Connect toegevoegd voor gebruikers die via de admin-adapter zijn gekoppeld. Het kan niet samen met de gebruikerslijst worden gebruikt\n`@iobroker /webserver` bijgewerkt naar 3.4.1: een gebruiker met een handicap kan zich niet aanmelden met eenmalige aanmelding, zoals met een wachtwoord (behalve `admin`)",
-        "fr": "Ajout d'une connexion unique optionnelle avec OpenID Connect pour les utilisateurs liés à l'Admin Adapter. Non cumulable avec la liste des utilisateurs\nMise à jour de @iobroker /webserver en 3.4.1 : un utilisateur handicapé ne peut pas se connecter avec un mot de passe (sauf « admin »)",
-        "it": "Aggiunto il Single Sign-on opzionale con OpenID Connect per gli utenti collegati in admin. Non può essere usato con la lista utenti\nAggiornato @iobroker /webserver alla 3.4.1: un utente disabile non può accedere con una password (tranne `admin`)",
-        "es": "Se ha añadido el inicio de sesión único opcional con OpenID Connect para los usuarios enlazados en el adaptador No se puede usar con la lista de usuarios\nSe actualizó `@iobroker /webserver` a 3.4.1: un usuario discapacitado no puede iniciar sesión con un solo inicio de sesión, como con una contraseña (aparte de `admin`)",
-        "pl": "Dodano opcjonalne logowanie pojedyncze z OpenID Connect dla użytkowników połączonych w karcie administratora. Nie można go używać razem z listą użytkowników\nZaktualizowano `@iobroker /webserver` do wersji 3.4.1: wyłączony użytkownik nie może zalogować się za pomocą pojedynczego logowania, jak przy użyciu hasła (poza `admin`)",
-        "uk": "Додано додатковий єдиний вхід за допомогою OpenID Connect для користувачів, які пов'язані в адаптері адміністратора. Його не можна використовувати разом зі списком користувачів\nОновлено `@iobroker /webserver `до 3.4.1: відключений користувач не може увійти в систему за допомогою єдиного входу, наприклад, за допомогою пароля (крім `admin`)",
-        "zh-cn": "为管理员适配器中链接的用户添加了使用 OpenID Connect 的可选单点登录。它不能与用户列表一起使用\n将 @iobroker /webserver 更新到 3.4.1：禁用用户无法使用单点登录登录，例如使用密码（“admin” 除外）"
       }
     },
     "desc": {
