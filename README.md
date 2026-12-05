@@ -370,6 +370,9 @@ This is off by default. When enabled:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Fixed: long requests over the socket, such as the export of a large vis-2 project, ended after 30 seconds with "timeout", and the export stopped without a message. The server now reports every 5 seconds the requests that are still being worked on, and the browser keeps waiting for them, up to 10 minutes (ws-server-library 5.1.0, ioBroker/ioBroker.vis-2#760)
+
 ### 10.0.1 (2026-12-05)
 * (@GermanBluefox) Fixed: vis-2 and other pages stayed on their loading screen in Safari before 16.4 (iPads and iPhones with iOS/iPadOS 15 and older) since 10.0.0. The delivered socket client `socket.io.js` contained a class static block, which these browsers cannot parse (ws-server-library 5.0.12, #750)
 
