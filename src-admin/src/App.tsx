@@ -36,6 +36,10 @@ import ukLang from './i18n/uk.json';
 import zhCnLang from './i18n/zh-cn.json';
 import type { WebAdapterConfig } from './types';
 
+function isModernTheme(theme: IobTheme): boolean {
+    return theme.name === 'modernLight' || theme.name === 'modernDark';
+}
+
 const styles: Record<string, any> = {
     app: {
         display: 'flex',
@@ -51,12 +55,13 @@ const styles: Record<string, any> = {
         minHeight: 0,
         overflow: 'auto',
     },
-    selected: (theme: IobTheme): React.CSSProperties => ({
-        color: theme.palette.mode === 'dark' ? undefined : '#FFF !important',
-    }),
-    indicator: (theme: IobTheme): React.CSSProperties => ({
-        backgroundColor: theme.palette.mode === 'dark' ? theme.palette.secondary.main : '#FFF',
-    }),
+    // The modern themes have a white (paper) AppBar and color the active tab themselves.
+    selected: (theme: IobTheme): React.CSSProperties =>
+        isModernTheme(theme) ? {} : { color: theme.palette.mode === 'dark' ? undefined : '#FFF !important' },
+    indicator: (theme: IobTheme): React.CSSProperties =>
+        isModernTheme(theme)
+            ? {}
+            : { backgroundColor: theme.palette.mode === 'dark' ? theme.palette.secondary.main : '#FFF' },
 };
 
 type TabName = 'options' | 'ipFilter' | 'userList' | 'additionally' | 'background' | 'CORS';
