@@ -38,6 +38,8 @@ export declare class WebAdapter extends Adapter {
     private readonly extensionRouters;
     /** The classes of the extensions this process loaded, by adapter name, with the code they came from */
     private readonly extensionClasses;
+    /** The extensions that do not work, by instance: reported to the system health of admin until they are started again */
+    private readonly extensionFailures;
     /** Instances whose object changed, waiting for the changes to settle */
     private readonly pendingExtensionChanges;
     /** Extensions are started and stopped one after the other */

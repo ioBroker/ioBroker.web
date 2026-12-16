@@ -73,7 +73,7 @@
   ],
   "scripts": {
     "test": "npm run test:unit && npm run test:integration",
-    "test:unit": "mocha test/testRedirect.js test/testReadBody.js test/testPublicRoutes.js test/testExtensions.js test/testSubscriptions.js --exit",
+    "test:unit": "mocha test/testRedirect.js test/testReadBody.js test/testPublicRoutes.js test/testExtensions.js test/testSubscriptions.js test/testHealth.js --exit",
     "test:integration": "mocha test/testNoAuthSSL.js test/testNoAuthNoSSL.js test/testOidc.js test/testTotp.js --exit",
     "test:package": "mocha test/testPackageFiles.js --exit",
     "prepublishOnly": "node tasks.ts",
