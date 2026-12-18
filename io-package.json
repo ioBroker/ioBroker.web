@@ -136,6 +136,9 @@
       "config": "materialize"
     },
     "messagebox": true,
+    "supportedMessages": {
+      "health": true
+    },
     "compact": true,
     "keywords": [
       "web",

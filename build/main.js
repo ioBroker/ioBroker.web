@@ -22,6 +22,7 @@ const ws_server_library_1 = require("@iobroker/ws-server-library");
 const webserver_1 = require("@iobroker/webserver");
 const utils_1 = require("./lib/utils");
 const compressedFiles_1 = require("./lib/compressedFiles");
+const health_1 = require("./lib/health");
 const publicRoutes_1 = require("./lib/publicRoutes");
 const subscriptions_1 = require("./lib/subscriptions");
 const extensions_1 = require("./lib/extensions");
@@ -323,6 +324,8 @@ class WebAdapter extends adapter_core_1.Adapter {
     extensionRouters = new extensions_1.ExtensionRouters();
     /** The classes of the extensions this process loaded, by adapter name, with the code they came from */
     extensionClasses = new Map();
+    /** The extensions that do not work, by instance: reported to the system health of admin until they are started again */
+    extensionFailures = new Map();
     /** Instances whose object changed, waiting for the changes to settle */
     pendingExtensionChanges = new Map();
     /** Extensions are started and stopped one after the other */
@@ -546,6 +549,12 @@ class WebAdapter extends adapter_core_1.Adapter {
                 // s - socket ID
                 // d - data
                 this.webServer.io.publishInstanceMessageAll(msg.from, msg.message.m, msg.message.s, msg.message.d);
+            }
+        }
+        else if (msg?.command === 'getHealth') {
+            // the system health of admin: the extensions that do not work
+            if (msg.callback) {
+                this.sendTo(msg.from, msg.command, (0, health_1.healthFindings)([...this.extensionFailures.values()]), msg.callback);
             }
         }
     }
@@ -793,6 +802,8 @@ class WebAdapter extends adapter_core_1.Adapter {
         if (!entry || !app) {
             return null;
         }
+        // what failed the last time is tried again now
+        this.extensionFailures.delete(instance);
         const router = (0, extensions_1.createExtensionRouter)(app);
         const emitters = [this];
         if (this.webServer.server) {
@@ -817,6 +828,10 @@ class WebAdapter extends adapter_core_1.Adapter {
         }
         catch (err) {
             this.log.error(`Cannot start extension "${instance}": ${err}`);
+            this.extensionFailures.set(instance, {
+                instance,
+                error: err instanceof Error ? err.message : String(err),
+            });
             // What the failed constructor added would stay without anybody to remove it
             added().forEach(a => (0, extensions_1.removeListeners)(a.emitter, a.added));
             void subscriber.release();
@@ -838,10 +853,13 @@ class WebAdapter extends adapter_core_1.Adapter {
             return null;
         }
         return new Promise(resolve => {
+            let timedOut = false;
             let timeout = this.setTimeout(() => {
                 if (timeout) {
                     timeout = undefined;
+                    timedOut = true;
                     this.log.error(`Extension "${instance}" (${entry.path}) is not responding (waitForReady)`);
+                    this.extensionFailures.set(instance, { instance });
                     resolve();
                 }
             }, ext.waitForReadyTime || 5000);
@@ -852,12 +870,20 @@ class WebAdapter extends adapter_core_1.Adapter {
                     timeout = null;
                     resolve();
                 }
+                else if (timedOut && this.extensions[instance]?.obj === ext) {
+                    // ready after all, only later than it promised
+                    this.extensionFailures.delete(instance);
+                }
             };
             try {
                 ext.waitForReady(ready);
             }
             catch (err) {
                 this.log.error(`Extension "${instance}" failed in waitForReady: ${err}`);
+                this.extensionFailures.set(instance, {
+                    instance,
+                    error: err instanceof Error ? err.message : String(err),
+                });
                 ready();
             }
         });
@@ -876,6 +902,7 @@ class WebAdapter extends adapter_core_1.Adapter {
         }
         // No more state, object or file changes either
         delete this.extensions[instance];
+        this.extensionFailures.delete(instance);
         this.extensionRouters.remove(instance);
         this.publicRoutes.remove(instance);
         if (typeof entry.obj?.unload === 'function') {
