@@ -202,9 +202,20 @@ export default class Login extends Component<object, LoginState> {
 
         // apply image
         const body = window.document.body;
-        body.style.backgroundColor = window.loginBackgroundColor;
-        body.style.backgroundImage = window.loginBackgroundImage;
-        body.style.backgroundSize = 'cover';
+        if (
+            window.loginBackgroundColor &&
+            window.loginBackgroundColor !== 'inherit' &&
+            window.loginBackgroundColor !== '@@loginBackgroundColor@@'
+        ) {
+            body.style.backgroundColor = window.loginBackgroundColor;
+        }
+        if (window.loginBackgroundImage && window.loginBackgroundImage !== '@@loginBackgroundImage@@') {
+            body.style.backgroundImage = window.loginBackgroundImage.startsWith('url(')
+                ? window.loginBackgroundImage
+                : `url("${window.loginBackgroundImage}")`;
+            body.style.backgroundSize = 'cover';
+            body.style.backgroundPosition = 'center';
+        }
         this.passwordRef = React.createRef();
     }
 
