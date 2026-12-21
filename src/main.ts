@@ -2189,7 +2189,16 @@ export class WebAdapter extends Adapter {
             .replaceAll(`"@@loadingHideLogo@@"`, this.config.loadingHideLogo ? 'true' : 'false')
             .replaceAll(`@@loginLanguage@@`, this.lang || '')
             .replaceAll(`@@loginOauth2@@`, this.config.loginOauth2 ? 'true' : 'false')
-            .replaceAll(`@@loginSso@@`, this.getOidcConfig() ? 'true' : 'false');
+            .replaceAll(`@@loginSso@@`, this.getOidcConfig() ? 'true' : 'false')
+            .replaceAll(
+                `@@loginBackgroundColor@@`,
+                // The value lands in a single-quoted JS string inside a <script> tag
+                (this.config.loginBackgroundColor || 'inherit').replace(/[\\'<\r\n]/g, ''),
+            )
+            .replaceAll(
+                `@@loginBackgroundImage@@`,
+                this.config.loginBackgroundImage ? `/${this.namespace}/login-bg.png` : '',
+            );
     }
 
     /**
