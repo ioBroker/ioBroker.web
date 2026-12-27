@@ -1,4 +1,9 @@
 # Older changes
+## 9.8.0 (2026-12-01)
+* (@AlanSRU) Added the settings *Ping interval* and *Ping timeout* of the integrated socket.io (defaults unchanged: 120000/30000 ms), see ioBroker/socketio-package#25
+* (@GermanBluefox) Removed the unused service worker code of the frontends (`process.env` in the browser)
+* (@GermanBluefox) Updated packages
+
 ## 9.7.1 (2026-11-30)
 * (@GermanBluefox) Fixed: web did not start with "Cannot find module 'passport'" (#737)
 * (@GermanBluefox) Improved authentication

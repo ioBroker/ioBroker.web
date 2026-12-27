@@ -370,7 +370,7 @@ This is off by default. When enabled:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 10.1.0 (2026-12-27)
 * (@GermanBluefox) The line under the selected tab in the settings is visible again with the modern light theme of admin
 * (@GermanBluefox) Reports to the system health of admin 8.4: web extensions that could not be started or did not report that they are ready
 * (@GermanBluefox) Login page now uses the settings for background color and background image (#768)
@@ -389,11 +389,6 @@ This is off by default. When enabled:
 
 ### 9.8.1 (2026-12-02)
 * (@GermanBluefox) The integrated socket answers `extendObject` (socket-classes 2.13.0, with the same right `object.write` as `setObject`); before, a page calling it waited for ever
-
-### 9.8.0 (2026-12-01)
-* (@AlanSRU) Added the settings *Ping interval* and *Ping timeout* of the integrated socket.io (defaults unchanged: 120000/30000 ms), see ioBroker/socketio-package#25
-* (@GermanBluefox) Removed the unused service worker code of the frontends (`process.env` in the browser)
-* (@GermanBluefox) Updated packages
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

@@ -23,6 +23,8 @@ export declare class WebAdapter extends Adapter {
     private store;
     private secret;
     private socketUrl;
+    /** Whether the log already names the proxy that is missing in the settings */
+    private untrustedProxyReported;
     private readonly cache;
     /** Namespaces whose files are in {@link cache} and are therefore watched for changes */
     private readonly cachedNamespaces;
@@ -285,6 +287,18 @@ export declare class WebAdapter extends Adapter {
      */
     sendRange(req: Request, res: Response, buffer: Buffer): void;
     getSocketIoFile(req: Request, res: Response, next: NextFunction | true): void;
+    /**
+     * Address of the client of a request for the white list
+     *
+     * @param req the request
+     */
+    private getClientAddress;
+    /**
+     * User whose rights a request has, or null if nobody is logged in though a login is required
+     *
+     * @param req the request
+     */
+    private getRequestUser;
     isInWhiteList(req: Request | string): string;
     getFoldersOfObject(path: string | undefined): Promise<string[]>;
     processReadFolders(req: Request, res: Response): Promise<void>;
