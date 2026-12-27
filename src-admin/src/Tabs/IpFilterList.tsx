@@ -625,6 +625,13 @@ export default class IpFilterList extends Component<WhiteListProps, WhiteListSta
                     ) : null}
                     {this.props.native.socketio !== 'none' && whiteListSettings ? (
                         <div style={native.whiteListEnabled ? null : styles.displayNone}>
+                            <CustomInput
+                                title="trusted_proxies_help"
+                                attr="trustedProxies"
+                                style={{ marginBottom: 10, width: '100%', maxWidth: 800 }}
+                                native={native}
+                                onChange={onChange}
+                            />
                             <TableContainer
                                 style={{ overflowX: 'visible' }}
                                 component={Paper}

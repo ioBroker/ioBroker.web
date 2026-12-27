@@ -20,6 +20,7 @@
     "Simple API is now working as Web-Extension. Please create an instance and make settings there.": "简单 API 现已作为 Web 扩展运行。请创建一个实例并在那里进行设置。",
     "System language": "系统语言",
     "This path will be opened if no path specified": "如果未指定 URL 路径，将打开此路径",
+    "trusted_proxies_help": "您的反向代理的地址，用逗号分隔，例如 127.0.0.1。只有这些代理可以指明访问者的地址（X-Forwarded-For）。此列表不适用于其他代理后面的访问者。",
     "Use %s adapter to get letsencrypt certificates.": "使用 %s 适配器获取 letsencrypt 证书。",
     "UserList": "用户访问列表",
     "Users": "用户",

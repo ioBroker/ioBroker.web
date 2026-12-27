@@ -179,4 +179,6 @@ export interface WebAdapterConfig {
     };
     whiteListEnabled: boolean;
     whiteListSettings?: Record<string, WhiteListSettings>;
+    /** Addresses of the reverse proxies whose `X-Forwarded-For` the white list believes, separated by comma */
+    trustedProxies?: string;
 }

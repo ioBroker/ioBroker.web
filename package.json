@@ -20,8 +20,8 @@
   },
   "dependencies": {
     "@iobroker/adapter-core": "^3.4.3",
-    "@iobroker/socket-classes": "^2.13.0",
-    "@iobroker/webserver": "^3.5.0",
+    "@iobroker/socket-classes": "^2.14.0",
+    "@iobroker/webserver": "^3.6.0",
     "@iobroker/ws-server-library": "^5.1.0",
     "body-parser": "^2.4.0",
     "compression": "^1.8.2",
@@ -73,8 +73,8 @@
   ],
   "scripts": {
     "test": "npm run test:unit && npm run test:integration",
-    "test:unit": "mocha test/testRedirect.js test/testReadBody.js test/testPublicRoutes.js test/testExtensions.js test/testSubscriptions.js test/testHealth.js --exit",
-    "test:integration": "mocha test/testNoAuthSSL.js test/testNoAuthNoSSL.js test/testOidc.js test/testTotp.js --exit",
+    "test:unit": "mocha test/testRedirect.js test/testRequestPath.js test/testReadBody.js test/testPublicRoutes.js test/testExtensions.js test/testSubscriptions.js test/testHealth.js --exit",
+    "test:integration": "mocha test/testNoAuthSSL.js test/testNoAuthNoSSL.js test/testOidc.js test/testTotp.js test/testLoginCheck.js --exit",
     "test:package": "mocha test/testPackageFiles.js --exit",
     "prepublishOnly": "node tasks.ts",
     "build-backend": "tsc -p tsconfig.build.json && node tasks.ts --5-post-backend",

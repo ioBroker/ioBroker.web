@@ -228,6 +228,7 @@
     "socketio": "",
     "startDisabledExtensions": false,
     "staticAssetCacheMaxAge": 60,
+    "trustedProxies": "",
     "ttl": 3600,
     "whiteListEnabled": false
   },

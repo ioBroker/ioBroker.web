@@ -20,6 +20,7 @@
     "Simple API is now working as Web-Extension. Please create an instance and make settings there.": "La API simple ahora funciona como extensión web. Cree una instancia y configure los ajustes allí.",
     "System language": "Idioma del sistema",
     "This path will be opened if no path specified": "Esta ruta se abrirá si no se especifica ninguna ruta URL.",
+    "trusted_proxies_help": "Direcciones de sus proxies inversos, separadas por comas, por ejemplo 127.0.0.1. Solo estos pueden indicar la dirección del visitante (X-Forwarded-For). Esta lista no se aplica a los visitantes detrás de otro proxy.",
     "Use %s adapter to get letsencrypt certificates.": "Use el adaptador %s para obtener certificados de letsencrypt.",
     "UserList": "Lista de acceso de usuarios",
     "Users": "Usuarios",

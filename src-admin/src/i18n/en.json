@@ -20,6 +20,7 @@
     "Simple API is now working as Web-Extension. Please create an instance and make settings there.": "Simple API is now working as Web-Extension. Please create an instance and make settings there.",
     "System language": "System language",
     "This path will be opened if no path specified": "This path will be opened if no URL path specified",
+    "trusted_proxies_help": "Addresses of your reverse proxies, separated by comma, e.g. 127.0.0.1. Only these may name the address of the visitor (X-Forwarded-For). Visitors behind another proxy are not matched with this list.",
     "Use %s adapter to get letsencrypt certificates.": "Use %s adapter to get letsencrypt certificates.",
     "UserList": "User access list",
     "Users": "Users",
