@@ -669,6 +669,8 @@ class WebAdapter extends adapter_core_1.Adapter {
             this.lang = systemConfig.common.language || 'en';
         }
         await adapter_core_1.I18n.init(__dirname, this.lang);
+        // On the slave of a redundant pair everything is loaded, but the server starts when its host is the master
+        await this.redundancy?.whenActive?.();
         await this.main();
     }
     updatePreSettings(obj) {

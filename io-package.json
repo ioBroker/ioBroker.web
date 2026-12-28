@@ -148,6 +148,13 @@
     ],
     "extIcon": "https://raw.githubusercontent.com/ioBroker/ioBroker.web/master/admin/web.svg",
     "type": "general",
+    "redundancy": {
+      "supportedModes": [
+        "cold",
+        "warm"
+      ],
+      "mode": "warm"
+    },
     "stopBeforeUpdate": true,
     "eraseOnUpload": true,
     "webExtendable": true,

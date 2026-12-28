@@ -841,6 +841,9 @@ export class WebAdapter extends Adapter {
 
         await I18n.init(__dirname, this.lang);
 
+        // On the slave of a redundant pair everything is loaded, but the server starts when its host is the master
+        await (this as { redundancy?: { whenActive?: () => Promise<void> } }).redundancy?.whenActive?.();
+
         await this.main();
     }
 

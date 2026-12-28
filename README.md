@@ -370,6 +370,9 @@ This is off by default. When enabled:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Redundant pair of js-controller: supports the mode `warm`. The instance already runs on the second host and takes over within a few seconds
+
 ### 10.1.0 (2026-12-27)
 * (@GermanBluefox) The line under the selected tab in the settings is visible again with the modern light theme of admin
 * (@GermanBluefox) Reports to the system health of admin 8.4: web extensions that could not be started or did not report that they are ready
