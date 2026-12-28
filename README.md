@@ -372,6 +372,7 @@ This is off by default. When enabled:
 -->
 ### **WORK IN PROGRESS**
 * (@GermanBluefox) Updated `@iobroker/socket-classes` to 2.14.3: user objects and `system.config` are given to users without administrator rights without the internal settings, and these users get the changes of objects again
+* (@GermanBluefox) Updated packages
 
 ### 10.1.0 (2026-12-27)
 * (@GermanBluefox) The line under the selected tab in the settings is visible again with the modern light theme of admin
