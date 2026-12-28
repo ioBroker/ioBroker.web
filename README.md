@@ -370,6 +370,9 @@ This is off by default. When enabled:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Updated `@iobroker/socket-classes` to 2.14.3: user objects and `system.config` are given to users without administrator rights without the internal settings, and these users get the changes of objects again
+
 ### 10.1.0 (2026-12-27)
 * (@GermanBluefox) The line under the selected tab in the settings is visible again with the modern light theme of admin
 * (@GermanBluefox) Reports to the system health of admin 8.4: web extensions that could not be started or did not report that they are ready
