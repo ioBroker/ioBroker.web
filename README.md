@@ -370,6 +370,9 @@ This is off by default. When enabled:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) The login page for the adapters ws and socketio opens pages of other servers only if they are allowed in the settings of the instance
+
 ### 10.1.2 (2026-12-29)
 * (@GermanBluefox) After the login, the login page only opens pages of this server
 

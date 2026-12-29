@@ -10,6 +10,8 @@
     "oidcLoginFailed": "Échec de l'authentification unique. Vérifiez le lien du compte et réessayez.",
     "ra_Change color theme": "Changer le thème de couleur",
     "staySignedIn": "Rester connecté",
+    "targetRefused": "Cette page ne peut pas être ouverte après la connexion",
+    "targetRefusedHint": "S'il s'agit de votre page, ajoutez cette adresse à « Adresses autorisées pour la connexion » dans les paramètres de l'instance %s.",
     "wrongCode": "Code incorrect",
     "wrongPassword": "Mot de passe ou nom d'utilisateur incorrect"
 }
