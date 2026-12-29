@@ -370,7 +370,7 @@ This is off by default. When enabled:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 10.1.2 (2026-12-29)
 * (@GermanBluefox) After the login, the login page only opens pages of this server
 
 ### 10.1.1 (2026-12-28)
@@ -389,10 +389,6 @@ This is off by default. When enabled:
 
 ### 10.0.1 (2026-12-05)
 * (@GermanBluefox) Fixed: vis-2 and other pages stayed on their loading screen in Safari before 16.4 (iPads and iPhones with iOS/iPadOS 15 and older) since 10.0.0. The delivered socket client `socket.io.js` contained a class static block, which these browsers cannot parse (ws-server-library 5.0.12, #750)
-
-### 10.0.0 (2026-12-02)
-* (@GermanBluefox) Breaking change: socket.io is no longer supported. The socket is always the integrated one with pure web sockets (or none); the choice of socket.io, of a ws or socketio instance and the settings *Force Web-Sockets*, *Ping interval* and *Ping timeout* are removed. An instance set to another socket uses the integrated one and warns in the log
-* (@GermanBluefox) The permissive CORS headers that came with the socket of another instance are gone; CORS is set in the tab *CORS* (and still in the log level debug)
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "web",
-    "version": "10.1.1",
+    "version": "10.1.2",
     "titleLang": {
       "en": "WEB server",
       "de": "WEB-Server",
@@ -16,6 +16,19 @@
       "zh-cn": "Web服务器"
     },
     "news": {
+      "10.1.2": {
+        "en": "After the login, the login page only opens pages of this server",
+        "de": "Nach der Anmeldung öffnet die Login-Seite nur noch Seiten dieses Servers",
+        "ru": "После входа страница входа открывает только страницы этого сервера",
+        "pt": "Após o login, a página de login só abre páginas deste servidor",
+        "nl": "Na het aanmelden opent de aanmeldpagina alleen nog pagina's van deze server",
+        "fr": "Après la connexion, la page de connexion n'ouvre plus que des pages de ce serveur",
+        "it": "Dopo l'accesso, la pagina di accesso apre solo pagine di questo server",
+        "es": "Tras iniciar sesión, la página de inicio de sesión solo abre páginas de este servidor",
+        "pl": "Po zalogowaniu strona logowania otwiera tylko strony tego serwera",
+        "uk": "Після входу сторінка входу відкриває лише сторінки цього сервера",
+        "zh-cn": "登录后，登录页面只会打开此服务器的页面"
+      },
       "10.1.1": {
         "en": "Updated `@iobroker/socket-classes` to 2.14.3: user objects and `system.config` are given to users without administrator rights without the internal settings, and these users get the changes of objects again\nUpdated packages",
         "de": "`@iobroker/socket-classes` auf 2.14.3 aktualisiert: Benutzer ohne Administratorrechte erhalten Benutzerobjekte und `system.config` ohne die internen Einstellungen und bekommen Änderungen von Objekten wieder mit\nPakete aktualisiert",
@@ -93,19 +106,6 @@
         "pl": "Zintegrowane gniazdo odpowiada na `extendObject` (socket-classes 2.13.0, z tym samym prawym `object.write` co `setObject`); wcześniej strona wywołująca to czekała na zawsze",
         "uk": "Інтегрований сокет відповідає `ExtendObject` (класи сокетів 2.13.0, з тим самим правом `object.write`, що і `setObject`); раніше сторінка, яка викликала його, чекала назавжди",
         "zh-cn": "集成的套接字回答 `extendObject`（套接字类 2.13.0，其中 `object.write`与 `setObject`的权利相同）；以前，调用它的页面一直在等待"
-      },
-      "9.8.0": {
-        "en": "Added the settings *Ping interval* and *Ping timeout* of the integrated socket.io (defaults unchanged: 120000/30000 ms), see ioBroker/socketio-package#25\nRemoved the unused service worker code of the frontends (`process.env` in the browser)\nUpdated packages",
-        "de": "*Ping-Intervall* und *Ping-Timeout* für Socket.io hinzugefügt (Standard unverändert: 120000/30000 ms), siehe ioBroker/SocketIO-Paket #25\nUnbenutzter Service-Worker-Code der Frontends entfernt (`process.env` im Browser)\nNeue Pakete",
-        "ru": "Добавлены настройки *Интервал пинга* и *Тайм-аут пинга* интегрированного socket.io (значения по умолчанию без изменений: 120000/30000 мс), см. IOBroker/SocketIO-пакет #25\nУдален неиспользуемый служебный код интерфейсов (`process.env` в браузере)\nОбновленные пакеты",
-        "pt": "Foram adicionados os ajustes *Ping* e *Pingtimeout* do socket.io integrado (o padrão é 120000/30000 ms), veja IOBroker/SocketIO-Package #25\nRemovido o código de service worker não usado dos frontend (`process.env` no navegador)\nPacotes novos",
-        "nl": "De instellingen *Ping interval* en *Ping timeout* van de geïntegreerde socket.io toegevoegd (standaardinstellingen ongewijzigd: 120000/30000 ms), zie IOBroker/Socketio-package #25\nDe ongebruikte servicemedewerkercode van de frontends verwijderd (`process.env` in de browser)\nBijgewerkte pakketten",
-        "fr": "Ajout des paramètres *Intervalle ping* et *Ping timeout* du socket.io intégré (par défaut : 120000/30 000 ms), voir IObroker/SocketIO-Package #25\nLe code de service worker inutilisé a été supprimé sur les frontends (« process.env » dans le navigateur)\nPackages mis à jour",
-        "it": "Aggiunte le impostazioni *Ping interval* e *Ping timeout* del socket.io integrato (default invariato: 120000/30000 ms), vedi IOBroker/SocketIO-Package #25\nRimosso il codice service worker inutilizzato dei frontend (`process.env` nel browser)\nPacchi nuovi",
-        "es": "Se han añadido los ajustes *Intervalo de ping* y *tiempo de espera de ping* del socket.io integrado (los valores por defecto no cambian: 120 000/30 000 ms), consulte IOBroker/SocketIO-Package #25\nSe quitó el código service worker no utilizado de las interfaces (`process.env` en el navegador)\nPaquetes nuevos",
-        "pl": "Dodano ustawienia*Interwał ping* i *Ping timeout* zintegrowanego socket.io (domyślne ustawienia niezmienione: 120000/30000 ms), patrz IOBroker/Socketio-package #25\nUsunięto nieużywany kod pracownika serwisowego z frontendów (`process.env` w przeglądarce)\nZaktualizowane pakiety",
-        "uk": "Додано налаштування *Інтервал пінгу* і *Час очікування пінгу* інтегрованого socket.io (за замовчуванням незмінна: 120000/30000 мс), див. IObroker/SocketIO-package #25\nВилучено невикористаний код службового працівника інтерфейсів (`process.env` у браузері)\nОновлені пакети",
-        "zh-cn": "添加了集成 socket.io 的设置 *Ping 间隔*和 *Ping 超时*（默认值不变：120000/30000 毫秒），参见 iobroker/socketio-Package #25\n删除了前端未使用的服务工作者代码（浏览器中的 “process.env”）\n更新的软件包"
       }
     },
     "desc": {
