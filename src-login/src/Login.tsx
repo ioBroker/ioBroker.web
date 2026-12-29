@@ -30,6 +30,8 @@ import {
     Connection,
 } from '@iobroker/gui-components';
 
+import { getRedirectTarget } from './redirect';
+
 import enLang from './i18n/en.json';
 import deLang from './i18n/de.json';
 import ruLang from './i18n/ru.json';
@@ -304,22 +306,13 @@ export default class Login extends Component<object, LoginState> {
                 Connection.saveTokensStatic(data, stayLoggedIn);
                 // Get href from origin
                 // Extract from the URL like "http://localhost:8084/login?href=http://localhost:63342/ioBroker.socketio/example/index.html?_ijt=nqn3c1on9q44elikut4rgr23j8&_ij_reload=RELOAD_ON_SAVE" the href
-                const urlObj = new URL(window.location.href);
-                const href = urlObj.searchParams.get('href');
-                let origin;
-                if (href) {
-                    origin = href;
-                    if (origin.startsWith('#')) {
-                        origin = `./${origin}`;
-                    }
-                } else {
-                    origin = './';
-                }
-                if (adapterName.startsWith('web.')) {
-                    window.location.href = origin;
-                } else {
-                    window.location.href = `${origin}${origin.includes('?') ? '&' : '?'}token=${data.access_token}`;
-                }
+                const href = new URL(window.location.href).searchParams.get('href');
+                window.location.href = getRedirectTarget(
+                    href,
+                    window.location.href,
+                    // The adapters ws and socketio hand the token over to a client that may be hosted elsewhere
+                    adapterName.startsWith('web.') ? undefined : data.access_token,
+                );
                 return true;
             }
         }

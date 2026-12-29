@@ -370,6 +370,9 @@ This is off by default. When enabled:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) After the login, the login page only opens pages of this server
+
 ### 10.1.1 (2026-12-28)
 * (@GermanBluefox) Updated `@iobroker/socket-classes` to 2.14.3: user objects and `system.config` are given to users without administrator rights without the internal settings, and these users get the changes of objects again
 * (@GermanBluefox) Updated packages
