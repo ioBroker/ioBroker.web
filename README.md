@@ -367,6 +367,9 @@ This is off by default. When enabled:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Sentry no longer sends a session on every page load of the settings, only errors are reported
+
 ### 9.7.1 (2026-11-30)
 * (@GermanBluefox) Fixed: web did not start with "Cannot find module 'passport'" (#737)
 * (@GermanBluefox) Improved authentication
