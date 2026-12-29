@@ -1,7 +1,7 @@
 const assert = require('node:assert');
 const { getRequestedPage, getRedirectPage, getLoginPageWithError } = require('../build/lib/utils');
 // the login page is only published as a bundle, so its helper is loaded from the sources: node strips the types
-const { getRedirectTarget } = require('../src-login/src/redirect.ts');
+const { getClientTarget, getRedirectTarget } = require('../src-login/src/redirect.ts');
 
 const LOGIN_PAGE = '/login/index.html';
 
@@ -175,7 +175,9 @@ describe('Redirect of the login page after a login with OAuth2', function () {
     const TOKEN = 'a+b/c';
 
     /** What the browser opens, if the login page navigates to the target */
-    const opened = (href, token) => new URL(getRedirectTarget(href, PAGE, token), PAGE).href;
+    const opened = href => new URL(getRedirectTarget(href, PAGE), PAGE).href;
+    /** The same for ws and socketio: the URL with the token, or the refused origin */
+    const client = (href, allowed = []) => getClientTarget(href, PAGE, TOKEN, allowed);
 
     const scripts = {
         'a script': 'javascript:alert(1)',
@@ -188,7 +190,6 @@ describe('Redirect of the login page after a login with OAuth2', function () {
 
     const foreign = {
         'another origin': 'https://evil.com/',
-        'another port': 'http://iobroker:8083/',
         'this host as a user name': 'http://iobroker:8082@evil.com/',
         'this host as a subdomain': 'http://iobroker.evil.com:8082/',
         'a protocol relative URL': '//evil.com/',
@@ -220,29 +221,57 @@ describe('Redirect of the login page after a login with OAuth2', function () {
             assert.strictEqual(getRedirectTarget('', PAGE), './');
         });
 
-        Object.entries({ ...scripts, ...foreign }).forEach(([name, href]) =>
+        Object.entries({ ...scripts, ...foreign, 'another port': 'http://iobroker:8083/' }).forEach(([name, href]) =>
             it(`refuses ${name}`, () => assert.strictEqual(getRedirectTarget(href, PAGE), './')),
         );
     });
 
     describe('ws and socketio, whose clients may be hosted elsewhere', function () {
-        it('hands the token over to a client on another server', function () {
-            assert.strictEqual(opened('http://client/index.html', TOKEN), 'http://client/index.html?token=a%2Bb%2Fc');
+        const START = `${HOST}/login/?token=a%2Bb%2Fc`;
+
+        it('hands the token over to a page of the same host, on every port', function () {
+            assert.deepStrictEqual(client('/example/'), { url: `${HOST}/example/?token=a%2Bb%2Fc` });
+            assert.deepStrictEqual(client('http://iobroker:8083/vis-2/'), {
+                url: 'http://iobroker:8083/vis-2/?token=a%2Bb%2Fc',
+            });
+        });
+
+        it('hands the token over to an allowed page on another server', function () {
+            assert.deepStrictEqual(client('https://client/index.html', ['https://other', 'https://client']), {
+                url: 'https://client/index.html?token=a%2Bb%2Fc',
+            });
         });
 
         it('appends the token to the query string and in front of the fragment', function () {
-            assert.strictEqual(
-                opened('http://client/?config#view', TOKEN),
-                'http://client/?config&token=a%2Bb%2Fc#view',
-            );
+            assert.deepStrictEqual(client('http://client/?config#view', ['http://client']), {
+                url: 'http://client/?config&token=a%2Bb%2Fc#view',
+            });
+        });
+
+        it('compares the whole origin with the allowed ones', function () {
+            const allowed = ['https://client.example'];
+            [
+                'http://client.example',
+                'https://client.example:8443',
+                'https://client.example.evil.com',
+                'https://sub.client.example',
+            ].forEach(origin => assert.deepStrictEqual(client(`${origin}/`, allowed), { refused: origin }));
         });
 
         it('opens the start page without a target', function () {
-            assert.strictEqual(opened(null, TOKEN), `${HOST}/login/?token=a%2Bb%2Fc`);
+            assert.deepStrictEqual(client(null), { url: START });
         });
 
         Object.entries(scripts).forEach(([name, href]) =>
-            it(`refuses ${name}`, () => assert.strictEqual(opened(href, TOKEN), `${HOST}/login/?token=a%2Bb%2Fc`)),
+            it(`refuses ${name}`, () => assert.deepStrictEqual(client(href), { url: START })),
+        );
+
+        Object.entries(foreign).forEach(([name, href]) =>
+            it(`refuses ${name}`, () => {
+                const target = client(href);
+                assert.ok('refused' in target);
+                assert.ok(!JSON.stringify(target).includes('token'));
+            }),
         );
     });
 });

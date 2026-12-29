@@ -10,6 +10,8 @@
     "oidcLoginFailed": "Accesso singolo non riuscito. Verifica il collegamento dell'account e riprova.",
     "ra_Change color theme": "Cambia tema colore",
     "staySignedIn": "Rimani connesso",
+    "targetRefused": "Questa pagina non può essere aperta dopo l'accesso",
+    "targetRefusedHint": "Se la pagina è tua, aggiungi questo indirizzo a \"Indirizzi consentiti per l'accesso\" nelle impostazioni dell'istanza %s.",
     "wrongCode": "Codice errato",
     "wrongPassword": "Password o nome utente errati"
 }
