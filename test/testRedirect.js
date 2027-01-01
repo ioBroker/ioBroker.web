@@ -1,5 +1,7 @@
 const assert = require('node:assert');
 const { getRequestedPage, getRedirectPage, getLoginPageWithError } = require('../build/lib/utils');
+// the login page is only published as a bundle, so its helper is loaded from the sources: node strips the types
+const { getClientTarget, getRedirectTarget } = require('../src-login/src/redirect.ts');
 
 const LOGIN_PAGE = '/login/index.html';
 
@@ -164,5 +166,112 @@ describe('Login redirect', function () {
 
             assert.strictEqual(getRedirectPage({ body: { origin } }), target);
         });
+    });
+});
+
+describe('Redirect of the login page after a login with OAuth2', function () {
+    const HOST = 'http://iobroker:8082';
+    const PAGE = `${HOST}${LOGIN_PAGE}`;
+    const TOKEN = 'a+b/c';
+
+    /** What the browser opens, if the login page navigates to the target */
+    const opened = href => new URL(getRedirectTarget(href, PAGE), PAGE).href;
+    /** The same for ws and socketio: the URL with the token, or the refused origin */
+    const client = (href, allowed = []) => getClientTarget(href, PAGE, TOKEN, allowed);
+
+    const scripts = {
+        'a script': 'javascript:alert(1)',
+        'a script in another case behind a space': ' JaVaScRiPt:alert(1)',
+        'a script with a smuggled tab': 'java\tscript:alert(1)',
+        'a data URL': 'data:text/html,<script>alert(1)</script>',
+        'a blob of this server': `blob:${HOST}/1234`,
+        'something that is not a URL': 'http://',
+    };
+
+    const foreign = {
+        'another origin': 'https://evil.com/',
+        'this host as a user name': 'http://iobroker:8082@evil.com/',
+        'this host as a subdomain': 'http://iobroker.evil.com:8082/',
+        'a protocol relative URL': '//evil.com/',
+        'a backslash, which the browser reads as a slash': '/\\evil.com/',
+        'a smuggled tab': '/\t/evil.com',
+        'a smuggled newline': '/\r\n/evil.com',
+    };
+
+    describe('web', function () {
+        it('opens the requested page', function () {
+            [
+                '/',
+                '/cometvisu/?config',
+                '/cometvisu/?config=p8a&enableCache=false',
+                '/vis-2/index.html?main#view_1',
+            ].forEach(href => assert.strictEqual(opened(href), `${HOST}${href}`));
+        });
+
+        it('opens the full URL of a page of this server', function () {
+            assert.strictEqual(opened(`${HOST}/vis-2/?main#view`), `${HOST}/vis-2/?main#view`);
+        });
+
+        it('opens the start page with a bare fragment', function () {
+            assert.strictEqual(opened('#view'), `${HOST}/login/#view`);
+        });
+
+        it('opens the start page without a target', function () {
+            assert.strictEqual(getRedirectTarget(null, PAGE), './');
+            assert.strictEqual(getRedirectTarget('', PAGE), './');
+        });
+
+        Object.entries({ ...scripts, ...foreign, 'another port': 'http://iobroker:8083/' }).forEach(([name, href]) =>
+            it(`refuses ${name}`, () => assert.strictEqual(getRedirectTarget(href, PAGE), './')),
+        );
+    });
+
+    describe('ws and socketio, whose clients may be hosted elsewhere', function () {
+        const START = `${HOST}/login/?token=a%2Bb%2Fc`;
+
+        it('hands the token over to a page of the same host, on every port', function () {
+            assert.deepStrictEqual(client('/example/'), { url: `${HOST}/example/?token=a%2Bb%2Fc` });
+            assert.deepStrictEqual(client('http://iobroker:8083/vis-2/'), {
+                url: 'http://iobroker:8083/vis-2/?token=a%2Bb%2Fc',
+            });
+        });
+
+        it('hands the token over to an allowed page on another server', function () {
+            assert.deepStrictEqual(client('https://client/index.html', ['https://other', 'https://client']), {
+                url: 'https://client/index.html?token=a%2Bb%2Fc',
+            });
+        });
+
+        it('appends the token to the query string and in front of the fragment', function () {
+            assert.deepStrictEqual(client('http://client/?config#view', ['http://client']), {
+                url: 'http://client/?config&token=a%2Bb%2Fc#view',
+            });
+        });
+
+        it('compares the whole origin with the allowed ones', function () {
+            const allowed = ['https://client.example'];
+            [
+                'http://client.example',
+                'https://client.example:8443',
+                'https://client.example.evil.com',
+                'https://sub.client.example',
+            ].forEach(origin => assert.deepStrictEqual(client(`${origin}/`, allowed), { refused: origin }));
+        });
+
+        it('opens the start page without a target', function () {
+            assert.deepStrictEqual(client(null), { url: START });
+        });
+
+        Object.entries(scripts).forEach(([name, href]) =>
+            it(`refuses ${name}`, () => assert.deepStrictEqual(client(href), { url: START })),
+        );
+
+        Object.entries(foreign).forEach(([name, href]) =>
+            it(`refuses ${name}`, () => {
+                const target = client(href);
+                assert.ok('refused' in target);
+                assert.ok(!JSON.stringify(target).includes('token'));
+            }),
+        );
     });
 });

@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "web",
-    "version": "10.1.0",
+    "version": "10.1.2",
     "titleLang": {
       "en": "WEB server",
       "de": "WEB-Server",
@@ -16,6 +16,32 @@
       "zh-cn": "Web服务器"
     },
     "news": {
+      "10.1.2": {
+        "en": "After the login, the login page only opens pages of this server",
+        "de": "Nach der Anmeldung öffnet die Login-Seite nur noch Seiten dieses Servers",
+        "ru": "После входа страница входа открывает только страницы этого сервера",
+        "pt": "Após o login, a página de login só abre páginas deste servidor",
+        "nl": "Na het aanmelden opent de aanmeldpagina alleen nog pagina's van deze server",
+        "fr": "Après la connexion, la page de connexion n'ouvre plus que des pages de ce serveur",
+        "it": "Dopo l'accesso, la pagina di accesso apre solo pagine di questo server",
+        "es": "Tras iniciar sesión, la página de inicio de sesión solo abre páginas de este servidor",
+        "pl": "Po zalogowaniu strona logowania otwiera tylko strony tego serwera",
+        "uk": "Після входу сторінка входу відкриває лише сторінки цього сервера",
+        "zh-cn": "登录后，登录页面只会打开此服务器的页面"
+      },
+      "10.1.1": {
+        "en": "Updated `@iobroker/socket-classes` to 2.14.3: user objects and `system.config` are given to users without administrator rights without the internal settings, and these users get the changes of objects again\nUpdated packages",
+        "de": "`@iobroker/socket-classes` auf 2.14.3 aktualisiert: Benutzer ohne Administratorrechte erhalten Benutzerobjekte und `system.config` ohne die internen Einstellungen und bekommen Änderungen von Objekten wieder mit\nPakete aktualisiert",
+        "ru": "`@iobroker/socket-classes` обновлён до 2.14.3: пользователи без прав администратора получают объекты пользователей и `system.config` без внутренних настроек и снова получают изменения объектов\nОбновлены пакеты",
+        "pt": "`@iobroker/socket-classes` atualizado para 2.14.3: os utilizadores sem direitos de administrador recebem os objetos de utilizador e `system.config` sem as definições internas e voltam a receber as alterações de objetos\nPacotes atualizados",
+        "nl": "`@iobroker/socket-classes` bijgewerkt naar 2.14.3: gebruikers zonder beheerdersrechten krijgen gebruikersobjecten en `system.config` zonder de interne instellingen en ontvangen weer wijzigingen van objecten\nPakketten bijgewerkt",
+        "fr": "`@iobroker/socket-classes` mis à jour vers 2.14.3 : les utilisateurs sans droits d'administrateur reçoivent les objets utilisateur et `system.config` sans les paramètres internes, et reçoivent à nouveau les modifications d'objets\nPaquets mis à jour",
+        "it": "`@iobroker/socket-classes` aggiornato a 2.14.3: gli utenti senza diritti di amministratore ricevono gli oggetti utente e `system.config` senza le impostazioni interne e ricevono di nuovo le modifiche degli oggetti\nPacchetti aggiornati",
+        "es": "`@iobroker/socket-classes` actualizado a 2.14.3: los usuarios sin derechos de administrador reciben los objetos de usuario y `system.config` sin los ajustes internos y vuelven a recibir los cambios de objetos\nPaquetes actualizados",
+        "pl": "Zaktualizowano `@iobroker/socket-classes` do 2.14.3: użytkownicy bez praw administratora otrzymują obiekty użytkowników i `system.config` bez ustawień wewnętrznych i znów otrzymują zmiany obiektów\nZaktualizowano pakiety",
+        "uk": "`@iobroker/socket-classes` оновлено до 2.14.3: користувачі без прав адміністратора отримують об'єкти користувачів і `system.config` без внутрішніх налаштувань і знову отримують зміни об'єктів\nОновлено пакети",
+        "zh-cn": "`@iobroker/socket-classes` 更新到 2.14.3：无管理员权限的用户获取的用户对象和 `system.config` 不含内部设置，并且重新能收到对象的更改\n更新了软件包"
+      },
       "10.1.0": {
         "en": "The line under the selected tab in the settings is visible again with the modern light theme of admin\nReports to the system health of admin 8.4: web extensions that could not be started or did not report that they are ready\nLogin page now uses the settings for background color and background image (#768)\nSecurity: only the login page itself is delivered without a login\nAccess list: the address in `X-Forwarded-For` is only used if it comes from one of the trusted proxies. **If ioBroker.web runs behind a reverse proxy, enter its address in the settings of the access list**",
         "de": "Die Zeile unter dem Tab in den Einstellungen ist im Design Modern Light von admin wieder sichtbar\nBerichte zum Systemstatus von Admin 8.4: Web-Erweiterungen konnten nicht gestartet werden oder sind nicht bereit\nAnmeldeseite nutzt jetzt die Einstellungen für Farbe und Bild (#768)\nSicherheit: Nur die Anmeldeseite wird ohne Login geliefert\nZugriffsliste: Die Adresse in `X-Forwarded-For` wird nur von Trusted Proxys verwendet. **Wenn ioBroker.Web auf einem Reverse-Proxy läuft, geben Sie seine Adresse in die Zugriffsliste ein**",
@@ -80,32 +106,6 @@
         "pl": "Zintegrowane gniazdo odpowiada na `extendObject` (socket-classes 2.13.0, z tym samym prawym `object.write` co `setObject`); wcześniej strona wywołująca to czekała na zawsze",
         "uk": "Інтегрований сокет відповідає `ExtendObject` (класи сокетів 2.13.0, з тим самим правом `object.write`, що і `setObject`); раніше сторінка, яка викликала його, чекала назавжди",
         "zh-cn": "集成的套接字回答 `extendObject`（套接字类 2.13.0，其中 `object.write`与 `setObject`的权利相同）；以前，调用它的页面一直在等待"
-      },
-      "9.8.0": {
-        "en": "Added the settings *Ping interval* and *Ping timeout* of the integrated socket.io (defaults unchanged: 120000/30000 ms), see ioBroker/socketio-package#25\nRemoved the unused service worker code of the frontends (`process.env` in the browser)\nUpdated packages",
-        "de": "*Ping-Intervall* und *Ping-Timeout* für Socket.io hinzugefügt (Standard unverändert: 120000/30000 ms), siehe ioBroker/SocketIO-Paket #25\nUnbenutzter Service-Worker-Code der Frontends entfernt (`process.env` im Browser)\nNeue Pakete",
-        "ru": "Добавлены настройки *Интервал пинга* и *Тайм-аут пинга* интегрированного socket.io (значения по умолчанию без изменений: 120000/30000 мс), см. IOBroker/SocketIO-пакет #25\nУдален неиспользуемый служебный код интерфейсов (`process.env` в браузере)\nОбновленные пакеты",
-        "pt": "Foram adicionados os ajustes *Ping* e *Pingtimeout* do socket.io integrado (o padrão é 120000/30000 ms), veja IOBroker/SocketIO-Package #25\nRemovido o código de service worker não usado dos frontend (`process.env` no navegador)\nPacotes novos",
-        "nl": "De instellingen *Ping interval* en *Ping timeout* van de geïntegreerde socket.io toegevoegd (standaardinstellingen ongewijzigd: 120000/30000 ms), zie IOBroker/Socketio-package #25\nDe ongebruikte servicemedewerkercode van de frontends verwijderd (`process.env` in de browser)\nBijgewerkte pakketten",
-        "fr": "Ajout des paramètres *Intervalle ping* et *Ping timeout* du socket.io intégré (par défaut : 120000/30 000 ms), voir IObroker/SocketIO-Package #25\nLe code de service worker inutilisé a été supprimé sur les frontends (« process.env » dans le navigateur)\nPackages mis à jour",
-        "it": "Aggiunte le impostazioni *Ping interval* e *Ping timeout* del socket.io integrato (default invariato: 120000/30000 ms), vedi IOBroker/SocketIO-Package #25\nRimosso il codice service worker inutilizzato dei frontend (`process.env` nel browser)\nPacchi nuovi",
-        "es": "Se han añadido los ajustes *Intervalo de ping* y *tiempo de espera de ping* del socket.io integrado (los valores por defecto no cambian: 120 000/30 000 ms), consulte IOBroker/SocketIO-Package #25\nSe quitó el código service worker no utilizado de las interfaces (`process.env` en el navegador)\nPaquetes nuevos",
-        "pl": "Dodano ustawienia*Interwał ping* i *Ping timeout* zintegrowanego socket.io (domyślne ustawienia niezmienione: 120000/30000 ms), patrz IOBroker/Socketio-package #25\nUsunięto nieużywany kod pracownika serwisowego z frontendów (`process.env` w przeglądarce)\nZaktualizowane pakiety",
-        "uk": "Додано налаштування *Інтервал пінгу* і *Час очікування пінгу* інтегрованого socket.io (за замовчуванням незмінна: 120000/30000 мс), див. IObroker/SocketIO-package #25\nВилучено невикористаний код службового працівника інтерфейсів (`process.env` у браузері)\nОновлені пакети",
-        "zh-cn": "添加了集成 socket.io 的设置 *Ping 间隔*和 *Ping 超时*（默认值不变：120000/30000 毫秒），参见 iobroker/socketio-Package #25\n删除了前端未使用的服务工作者代码（浏览器中的 “process.env”）\n更新的软件包"
-      },
-      "9.7.1": {
-        "en": "Fixed: web did not start with \"Cannot find module 'passport'\" (#737)\nImproved authentication\nUpdated packages",
-        "de": "Behoben: Web begann nicht mit „Modul 'Pass' nicht gefunden“ (#737)\nBessere Authentifizierung\nNeue Pakete",
-        "ru": "Исправлено: веб-страница не запускалась с сообщением «Не удается найти модуль 'passport'» (#737)\nУлучшенная аутентификация\nОбновленные пакеты",
-        "pt": "Corrigido: a web não começava com o módulo 'passport'” (#737)\nMelhor autenticação\nPacotes novos",
-        "nl": "Opgelost: het web begon niet met „Kan module 'paspoort' niet vinden” (#737)\nVerbeterde authenticatie\nBijgewerkte pakketten",
-        "fr": "Corrigé : Web ne démarrait pas avec « Module « passeport » » (#737)\nAuthentification améliorée\nPackages mis à jour",
-        "it": "Risolto: il web non iniziava con «Modulo passaporto» (#737)\nAutenticazione migliorata\nPacchi nuovi",
-        "es": "Corregido: la web no empezaba por «No se encuentra el módulo «pasaporte» (#737)\nAutenticación mejorada\nPaquetes nuevos",
-        "pl": "Naprawiono: web nie zaczynał się od „Nie można znaleźć modułu 'paszport'” (#737)\nLepsze uwierzytelni\nZaktualizowane pakiety",
-        "uk": "Виправлено: веб-сайт не розпочався з «Не вдалося знайти модуль «паспорт» (#737)\nПокращена аутентифікація\nОновлені пакети",
-        "zh-cn": "修复：网页未以 “找不到模块'护照'” 开头 (#737)\n改进了身份验证\n更新的软件包"
       }
     },
     "desc": {

@@ -10,6 +10,8 @@
     "oidcLoginFailed": "Logowanie jednokrotne nie powiodło się. Sprawdź powiązanie konta i spróbuj ponownie.",
     "ra_Change color theme": "Zmień motyw kolorów",
     "staySignedIn": "Pozostań zalogowany",
+    "targetRefused": "Tej strony nie można otworzyć po zalogowaniu",
+    "targetRefusedHint": "Jeśli to Twoja strona, dodaj ten adres do „Dozwolone adresy dla logowania” w ustawieniach instancji %s.",
     "wrongCode": "Nieprawidłowy kod",
     "wrongPassword": "Nieprawidłowe hasło lub nazwa użytkownika"
 }

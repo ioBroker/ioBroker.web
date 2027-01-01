@@ -30,6 +30,8 @@ import {
     Connection,
 } from '@iobroker/gui-components';
 
+import { getClientTarget, getRedirectTarget } from './redirect';
+
 import enLang from './i18n/en.json';
 import deLang from './i18n/de.json';
 import ruLang from './i18n/ru.json';
@@ -149,6 +151,8 @@ interface LoginState {
     /** The user has two-factor authentication: the code of the authenticator app is asked (OAuth2 login) */
     otpRequired: boolean;
     otp: string;
+    /** The login was successful, but the requested page is on a server that is not allowed */
+    refusedTarget: { origin: string; instance: string } | null;
 }
 
 export default class Login extends Component<object, LoginState> {
@@ -177,6 +181,7 @@ export default class Login extends Component<object, LoginState> {
             error: '',
             otpRequired: false,
             otp: '',
+            refusedTarget: null,
             loggingIn,
             theme,
             themeName: Login.getThemeName(theme),
@@ -292,7 +297,25 @@ export default class Login extends Component<object, LoginState> {
         return 'web.0';
     }
 
-    static async processTokenAnswer(stayLoggedIn: boolean, response: Response): Promise<boolean> {
+    /** Addresses that the settings of the adapters ws and socketio allow as target after the login */
+    static async getAllowedOrigins(): Promise<string[]> {
+        try {
+            const response = await fetch('../auth');
+            const origins = ((await response.json()) as { loginOrigins?: unknown }).loginOrigins;
+            return Array.isArray(origins) ? origins : [];
+        } catch {
+            return [];
+        }
+    }
+
+    /**
+     * Save the tokens and open the requested page
+     *
+     * @param stayLoggedIn keep the tokens after the browser was closed
+     * @param response answer of the token endpoint
+     * @returns false if the login failed
+     */
+    private async processTokenAnswer(stayLoggedIn: boolean, response: Response): Promise<boolean> {
         if (response.ok) {
             const data: OAuth2Response = await response.json();
 
@@ -304,21 +327,26 @@ export default class Login extends Component<object, LoginState> {
                 Connection.saveTokensStatic(data, stayLoggedIn);
                 // Get href from origin
                 // Extract from the URL like "http://localhost:8084/login?href=http://localhost:63342/ioBroker.socketio/example/index.html?_ijt=nqn3c1on9q44elikut4rgr23j8&_ij_reload=RELOAD_ON_SAVE" the href
-                const urlObj = new URL(window.location.href);
-                const href = urlObj.searchParams.get('href');
-                let origin;
-                if (href) {
-                    origin = href;
-                    if (origin.startsWith('#')) {
-                        origin = `./${origin}`;
-                    }
-                } else {
-                    origin = './';
-                }
+                const href = new URL(window.location.href).searchParams.get('href');
                 if (adapterName.startsWith('web.')) {
-                    window.location.href = origin;
+                    window.location.href = getRedirectTarget(href, window.location.href);
+                    return true;
+                }
+
+                // The adapters ws and socketio hand the token over to a client that may be hosted elsewhere
+                const target = getClientTarget(
+                    href,
+                    window.location.href,
+                    data.access_token,
+                    await Login.getAllowedOrigins(),
+                );
+                if ('refused' in target) {
+                    this.setState({
+                        loggingIn: false,
+                        refusedTarget: { origin: target.refused, instance: adapterName },
+                    });
                 } else {
-                    window.location.href = `${origin}${origin.includes('?') ? '&' : '?'}token=${data.access_token}`;
+                    window.location.href = target.url;
                 }
                 return true;
             }
@@ -338,7 +366,7 @@ export default class Login extends Component<object, LoginState> {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ code }),
             });
-            if (await Login.processTokenAnswer(stayLoggedIn, response)) {
+            if (await this.processTokenAnswer(stayLoggedIn, response)) {
                 return;
             }
         } catch (error) {
@@ -361,7 +389,7 @@ export default class Login extends Component<object, LoginState> {
                 body: `grant_type=refresh_token&refresh_token=${tokens.refresh_token}&stayloggedin=${tokens.stayLoggedIn}&client_id=ioBroker`,
             })
                 .then(async response => {
-                    await Login.processTokenAnswer(tokens.stayLoggedIn, response);
+                    await this.processTokenAnswer(tokens.stayLoggedIn, response);
 
                     this.setState({
                         inProcess: false,
@@ -460,6 +488,25 @@ export default class Login extends Component<object, LoginState> {
                 >
                     ...
                 </div>
+            );
+        } else if (this.state.refusedTarget) {
+            const { origin, instance } = this.state.refusedTarget;
+            content = (
+                <Paper sx={styles.paper}>
+                    <Typography
+                        component="h1"
+                        variant="h5"
+                    >
+                        {I18n.t('targetRefused')}
+                    </Typography>
+                    <div style={styles.alert}>{origin}</div>
+                    <Typography
+                        variant="body2"
+                        sx={{ marginTop: 2 }}
+                    >
+                        {I18n.t('targetRefusedHint', instance)}
+                    </Typography>
+                </Paper>
             );
         } else {
             content = (
@@ -638,7 +685,7 @@ export default class Login extends Component<object, LoginState> {
                                                     });
                                                     return;
                                                 }
-                                                if (await Login.processTokenAnswer(this.state.stayLoggedIn, response)) {
+                                                if (await this.processTokenAnswer(this.state.stayLoggedIn, response)) {
                                                     this.setState({ inProcess: false });
                                                 } else {
                                                     this.setState({

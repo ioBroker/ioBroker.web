@@ -10,6 +10,8 @@
     "oidcLoginFailed": "Aanmelden met eenmalige aanmelding is mislukt. Controleer de accountkoppeling en probeer het opnieuw.",
     "ra_Change color theme": "Kleurenthema wijzigen",
     "staySignedIn": "Blijf ingelogd",
+    "targetRefused": "Deze pagina mag na het inloggen niet worden geopend",
+    "targetRefusedHint": "Als het je eigen pagina is, voeg dit adres dan toe aan \"Toegestane adressen voor het inloggen\" in de instellingen van de instantie %s.",
     "wrongCode": "Verkeerde code",
     "wrongPassword": "Verkeerd wachtwoord of gebruikersnaam"
 }

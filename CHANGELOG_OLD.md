@@ -1,4 +1,11 @@
 # Older changes
+## 10.0.0 (2026-12-02)
+* (@GermanBluefox) Breaking change: socket.io is no longer supported. The socket is always the integrated one with pure web sockets (or none); the choice of socket.io, of a ws or socketio instance and the settings *Force Web-Sockets*, *Ping interval* and *Ping timeout* are removed. An instance set to another socket uses the integrated one and warns in the log
+* (@GermanBluefox) The permissive CORS headers that came with the socket of another instance are gone; CORS is set in the tab *CORS* (and still in the log level debug)
+
+## 9.8.1 (2026-12-02)
+* (@GermanBluefox) The integrated socket answers `extendObject` (socket-classes 2.13.0, with the same right `object.write` as `setObject`); before, a page calling it waited for ever
+
 ## 9.8.0 (2026-12-01)
 * (@AlanSRU) Added the settings *Ping interval* and *Ping timeout* of the integrated socket.io (defaults unchanged: 120000/30000 ms), see ioBroker/socketio-package#25
 * (@GermanBluefox) Removed the unused service worker code of the frontends (`process.env` in the browser)

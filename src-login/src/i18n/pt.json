@@ -10,6 +10,8 @@
     "oidcLoginFailed": "Falha no início de sessão único. Verifique a associação da conta e tente novamente.",
     "ra_Change color theme": "Alterar tema de cor",
     "staySignedIn": "Permanecer conectado",
+    "targetRefused": "Esta página não pode ser aberta após o login",
+    "targetRefusedHint": "Se a página for sua, adicione este endereço em \"Endereços permitidos para o login\" nas configurações da instância %s.",
     "wrongCode": "Código errado",
     "wrongPassword": "Senha ou nome de usuário incorreto"
 }
