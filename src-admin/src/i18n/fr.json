@@ -94,7 +94,7 @@
     "status": "état",
     "time_out": "Délai d'expiration de la connexion (s)",
     "to_create": "créer",
-    "to_read": "lire",
+    "to_read": "lecture",
     "upload_image": "Téléverser une image",
     "user": "Utilisateur",
     "users": "Exécuter en tant que",
@@ -108,5 +108,5 @@
     "warning_incorrectly": "Avertissement : la désactivation de fonctions utilisées peut provoquer un comportement inattendu.",
     "whiteList": "Liste d'accès",
     "whitelist_only_with_integrated_socket": "La liste d'accès ne fonctionne qu'avec le socket intégré",
-    "write": "écrire"
+    "write": "écriture"
 }
