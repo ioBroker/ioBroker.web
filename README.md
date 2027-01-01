@@ -55,11 +55,11 @@ Web extension could and should support `unload` function, that could return `pro
 You can read more about web-extensions [here](WEB-EXTENSIONS-HOWTO.md).
 
 ## Brute-force protection
-If authentication is enabled and the user enters 5 times invalid password during one minute, he must wait at least one minute till next attempt.
+If authentication is enabled and the user enters an invalid password 5 times within one minute, they must wait at least one minute until the next attempt.
 After the 15th wrong attempt, the user must wait 1 hour.
 
 ## "Stay logged in" option
-If this options is selected, the user stays logged in for one month.
+If this option is selected, the user stays logged in for one month.
 If not, the user will stay logged in for the configured "login timeout".
 
 ## Access state's values
@@ -127,7 +127,7 @@ Examples:
 [GET] http://IP:8082/object/system.adapter.web.0
 ```
 
-Note: the option "Disable objects delivery" must be deactivated in the web adapter settings to use this feature.
+Note: the option "Disable the object delivery (/object/<ID>)" must be deactivated in the web adapter settings to use this feature.
 
 ## The former built-in "Simple API"
 
@@ -139,7 +139,7 @@ extension, which brings the old addresses back unchanged - no script that uses t
 ### Setting it up
 
 1. Install the adapter **`simple-api`** and create an instance of it.
-2. Open the settings of that instance and set **"Web instance"** to the web instance that should serve
+2. Open the settings of that instance and set **"Use as web adapter extension"** to the web instance that should serve
    it, e.g. `web.0`. (Left empty, `simple-api` runs a server of its own on port 8087 instead - that
    works too, but then the addresses carry its port, not the one of this server.)
 3. Save. The web instance restarts and reports the mounted paths in its log.
@@ -167,7 +167,7 @@ The commands are the familiar ones: `get`, `getPlainValue`, `getBulk`, `set`, `s
 
 Which user a request runs as is decided by the **authentication** setting of this web instance:
 
-- **Off** - every request runs as the user configured under "access web interface as".
+- **Off** - every request runs as the user configured under "Run as".
 - **On** - the request has to identify itself, in one of three ways: with the session of a browser that
   is logged in to this server, with an `Authorization: Basic` header, or with `?user=…&pass=…` in the
   query string. Credentials in a query string travel in plain text and end up in logs and in the
@@ -193,7 +193,7 @@ You can define the list of users that can access the web server. You can change 
 
 If the user is not in the list, he cannot access the web server.
 
-It is simpler as to set for every object and every state the access rights for the specific user.
+It is simpler than to set for every object and every state the access rights for the specific user.
 
 Next to single users you can allow whole groups. A user may log in when he is in the list of users
 **or** a member of one of the allowed groups - which of his groups it is does not matter. Members of
@@ -221,7 +221,7 @@ owner nor a member of their owner group.
 
 ## Advanced options
 ### Default redirect
-If by opening of web port im browser no APP selection should be shown, but some specific application, 
+If by opening of web port in the browser no APP selection should be shown, but some specific application, 
 the path could be provided here (e.g. `/vis/`) so this path will be opened automatically.
 
 ### Embedding this server in another site
@@ -258,7 +258,7 @@ The web adapter supports OAuth2 authentication.
 To get the tokens, the user must call the URL:
 
 ```
-http://ip:8082//oauth/token?grant_type=password&username=<user>&password=<password>&client_id=ioBroker&stayloggedin=<false/true>
+http://ip:8082/oauth/token?grant_type=password&username=<user>&password=<password>&client_id=ioBroker&stayloggedin=<false/true>
 ```
 
 `stayloggedin=true` means that the token will be stored in the browser and will be used for the next requests and is optional.
@@ -372,6 +372,7 @@ This is off by default. When enabled:
 -->
 ### **WORK IN PROGRESS**
 * (@GermanBluefox) The login page for the adapters ws and socketio opens pages of other servers only if they are allowed in the settings of the instance
+* (@Apollon77) Revised all texts and the translations
 
 ### 10.1.2 (2026-12-29)
 * (@GermanBluefox) After the login, the login page only opens pages of this server

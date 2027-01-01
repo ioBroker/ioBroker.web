@@ -1,17 +1,17 @@
 {
     "cannotGetAccessToken": "Impossible d'obtenir le jeton d'accès",
     "code": "Code",
-    "enterCode": "Authentification à deux facteurs : saisissez le code de l'application d'authentification ou l'un des codes de secours.",
+    "enterCode": "Authentification à deux facteurs : saisir le code de l'application d'authentification ou l'un des codes de récupération.",
     "enterLogin": "Nom d'utilisateur",
     "enterPassword": "Mot de passe",
     "login": "Se connecter",
     "loginTitle": "Connexion Web",
     "loginWithOidc": "Authentification unique",
-    "oidcLoginFailed": "Échec de l'authentification unique. Vérifiez le lien du compte et réessayez.",
+    "oidcLoginFailed": "Échec de l'authentification unique. Vérifier la liaison du compte et réessayer.",
     "ra_Change color theme": "Changer le thème de couleur",
     "staySignedIn": "Rester connecté",
     "targetRefused": "Cette page ne peut pas être ouverte après la connexion",
-    "targetRefusedHint": "S'il s'agit de votre page, ajoutez cette adresse à « Adresses autorisées pour la connexion » dans les paramètres de l'instance %s.",
+    "targetRefusedHint": "S'il s'agit de sa propre page, ajouter cette adresse sous « Adresses autorisées pour la connexion » dans les paramètres de l'instance %s.",
     "wrongCode": "Code incorrect",
-    "wrongPassword": "Mot de passe ou nom d'utilisateur incorrect"
+    "wrongPassword": "Nom d'utilisateur ou mot de passe incorrect"
 }
