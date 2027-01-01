@@ -1,17 +1,17 @@
 {
     "cannotGetAccessToken": "No se puede obtener el token de acceso",
     "code": "Código",
-    "enterCode": "Autenticación de dos factores: introduzca el código de la aplicación de autenticación o uno de los códigos de respaldo.",
+    "enterCode": "Autenticación de dos factores: introducir el código de la aplicación de autenticación o uno de los códigos de recuperación.",
     "enterLogin": "Nombre de usuario",
     "enterPassword": "Contraseña",
-    "login": "Acceso",
+    "login": "Iniciar sesión",
     "loginTitle": "Inicio de sesión web",
     "loginWithOidc": "Inicio de sesión único",
-    "oidcLoginFailed": "Error en el inicio de sesión único. Comprueba la vinculación de la cuenta e inténtalo de nuevo.",
+    "oidcLoginFailed": "Error en el inicio de sesión único. Comprobar la vinculación de la cuenta y volver a intentarlo.",
     "ra_Change color theme": "Cambiar el tema de color",
-    "staySignedIn": "Mantenerse conectado",
+    "staySignedIn": "Mantener la sesión iniciada",
     "targetRefused": "Esta página no se puede abrir después de iniciar sesión",
-    "targetRefusedHint": "Si la página es tuya, añade esta dirección a \"Direcciones permitidas para el inicio de sesión\" en la configuración de la instancia %s.",
+    "targetRefusedHint": "Si la página es propia, añadir esta dirección a \"Direcciones permitidas para el inicio de sesión\" en la configuración de la instancia %s.",
     "wrongCode": "Código incorrecto",
-    "wrongPassword": "Contraseña o nombre de usuario incorrecto"
+    "wrongPassword": "Nombre de usuario o contraseña incorrectos"
 }

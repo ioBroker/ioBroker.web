@@ -1,17 +1,17 @@
 {
-    "cannotGetAccessToken": "Kan geen toegangstoken verkrijgen",
+    "cannotGetAccessToken": "Kan geen toegangstoken ophalen",
     "code": "Code",
-    "enterCode": "Tweestapsverificatie: voer de code uit de authenticator-app of een van de back-upcodes in.",
-    "enterLogin": "Inlognaam",
+    "enterCode": "Tweestapsverificatie: de code uit de authenticator-app of een van de herstelcodes invoeren.",
+    "enterLogin": "Gebruikersnaam",
     "enterPassword": "Wachtwoord",
-    "login": "Inloggen",
-    "loginTitle": "Web-inlog",
+    "login": "Aanmelden",
+    "loginTitle": "Web-aanmelding",
     "loginWithOidc": "Eenmalige aanmelding",
-    "oidcLoginFailed": "Aanmelden met eenmalige aanmelding is mislukt. Controleer de accountkoppeling en probeer het opnieuw.",
-    "ra_Change color theme": "Kleurenthema wijzigen",
-    "staySignedIn": "Blijf ingelogd",
-    "targetRefused": "Deze pagina mag na het inloggen niet worden geopend",
-    "targetRefusedHint": "Als het je eigen pagina is, voeg dit adres dan toe aan \"Toegestane adressen voor het inloggen\" in de instellingen van de instantie %s.",
+    "oidcLoginFailed": "Single sign-on mislukt. De accountkoppeling controleren en opnieuw proberen.",
+    "ra_Change color theme": "Kleurthema wijzigen",
+    "staySignedIn": "Aangemeld blijven",
+    "targetRefused": "Deze pagina mag na de aanmelding niet worden geopend",
+    "targetRefusedHint": "Als het om een eigen pagina gaat, dit adres in de instellingen van de instantie %s toevoegen onder \"Toegestane adressen voor de aanmelding\".",
     "wrongCode": "Verkeerde code",
-    "wrongPassword": "Verkeerd wachtwoord of gebruikersnaam"
+    "wrongPassword": "Ongeldige gebruikersnaam of wachtwoord"
 }

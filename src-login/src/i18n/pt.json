@@ -1,17 +1,17 @@
 {
     "cannotGetAccessToken": "Não é possível obter o token de acesso",
     "code": "Código",
-    "enterCode": "Autenticação de dois fatores: introduza o código da aplicação de autenticação ou um dos códigos de reserva.",
-    "enterLogin": "Nome de login",
+    "enterCode": "Autenticação de dois fatores: informar o código do aplicativo autenticador ou um dos códigos de recuperação.",
+    "enterLogin": "Nome de usuário",
     "enterPassword": "Senha",
-    "login": "Conecte-se",
-    "loginTitle": "Login na Web",
-    "loginWithOidc": "Início de sessão único",
-    "oidcLoginFailed": "Falha no início de sessão único. Verifique a associação da conta e tente novamente.",
-    "ra_Change color theme": "Alterar tema de cor",
+    "login": "Entrar",
+    "loginTitle": "Login web",
+    "loginWithOidc": "Single Sign-On",
+    "oidcLoginFailed": "Falha no Single Sign-On. Verificar a vinculação da conta e tentar novamente.",
+    "ra_Change color theme": "Alterar o tema de cores",
     "staySignedIn": "Permanecer conectado",
     "targetRefused": "Esta página não pode ser aberta após o login",
-    "targetRefusedHint": "Se a página for sua, adicione este endereço em \"Endereços permitidos para o login\" nas configurações da instância %s.",
-    "wrongCode": "Código errado",
-    "wrongPassword": "Senha ou nome de usuário incorreto"
+    "targetRefusedHint": "Se for uma página própria, adicionar este endereço em \"Endereços permitidos para o login\" nas configurações da instância %s.",
+    "wrongCode": "Código incorreto",
+    "wrongPassword": "Nome de usuário ou senha inválidos"
 }

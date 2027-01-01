@@ -1,8 +1,8 @@
 {
-    "Directory": "Довідник",
+    "Directory": "Каталог",
     "File %s not found": "Файл %s не знайдено",
-    "File Name": "Ім'я файлу",
+    "File Name": "Ім’я файлу",
     "File Size": "Розмір файлу",
-    "Go to Homepage": "Перейти на домашню сторінку",
+    "Go to Homepage": "Перейти на головну",
     "Refresh": "Оновити"
 }

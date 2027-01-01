@@ -1,17 +1,17 @@
 {
-    "cannotGetAccessToken": "Nie można uzyskać tokena dostępu",
+    "cannotGetAccessToken": "Nie można uzyskać tokenu dostępu",
     "code": "Kod",
-    "enterCode": "Uwierzytelnianie dwuskładnikowe: wpisz kod z aplikacji uwierzytelniającej lub jeden z kodów zapasowych.",
-    "enterLogin": "Nazwa logowania",
+    "enterCode": "Uwierzytelnianie dwuskładnikowe: należy wpisać kod z aplikacji uwierzytelniającej lub jeden z kodów odzyskiwania.",
+    "enterLogin": "Nazwa użytkownika",
     "enterPassword": "Hasło",
-    "login": "Zaloguj się",
-    "loginTitle": "Logowanie przez sieć",
+    "login": "Zaloguj",
+    "loginTitle": "Logowanie web",
     "loginWithOidc": "Logowanie jednokrotne",
-    "oidcLoginFailed": "Logowanie jednokrotne nie powiodło się. Sprawdź powiązanie konta i spróbuj ponownie.",
+    "oidcLoginFailed": "Logowanie jednokrotne nie powiodło się. Należy sprawdzić powiązanie konta i spróbować ponownie.",
     "ra_Change color theme": "Zmień motyw kolorów",
-    "staySignedIn": "Pozostań zalogowany",
+    "staySignedIn": "Nie wylogowuj mnie",
     "targetRefused": "Tej strony nie można otworzyć po zalogowaniu",
-    "targetRefusedHint": "Jeśli to Twoja strona, dodaj ten adres do „Dozwolone adresy dla logowania” w ustawieniach instancji %s.",
+    "targetRefusedHint": "Jeśli to własna strona, należy dodać ten adres w polu „Dozwolone adresy logowania” w ustawieniach instancji %s.",
     "wrongCode": "Nieprawidłowy kod",
-    "wrongPassword": "Nieprawidłowe hasło lub nazwa użytkownika"
+    "wrongPassword": "Nieprawidłowa nazwa użytkownika lub hasło"
 }

@@ -1,17 +1,17 @@
 {
     "cannotGetAccessToken": "Zugriffstoken kann nicht abgerufen werden",
     "code": "Code",
-    "enterCode": "Zwei-Faktor-Anmeldung: Gib den Code aus der Authenticator-App oder einen der Backup-Codes ein.",
-    "enterLogin": "Anmeldename",
+    "enterCode": "Zwei-Faktor-Anmeldung: Den Code aus der Authenticator-App oder einen der Wiederherstellungscodes eingeben.",
+    "enterLogin": "Benutzername",
     "enterPassword": "Passwort",
-    "login": "Einloggen",
+    "login": "Anmelden",
     "loginTitle": "Web-Anmeldung",
-    "loginWithOidc": "Single Sign-on",
-    "oidcLoginFailed": "Single-Sign-On fehlgeschlagen. Prüfe die Kontoverknüpfung und versuche es erneut.",
+    "loginWithOidc": "Single Sign-On",
+    "oidcLoginFailed": "Single Sign-On fehlgeschlagen. Die Kontoverknüpfung prüfen und erneut versuchen.",
     "ra_Change color theme": "Farbdesign ändern",
     "staySignedIn": "Angemeldet bleiben",
-    "targetRefused": "Diese Seite darf nach dem Login nicht geöffnet werden",
-    "targetRefusedHint": "Wenn es deine Seite ist, trage diese Adresse in den Einstellungen der Instanz %s unter „Erlaubte Adressen für den Login“ ein.",
+    "targetRefused": "Diese Seite darf nach der Anmeldung nicht geöffnet werden",
+    "targetRefusedHint": "Falls es die eigene Seite ist, diese Adresse in den Einstellungen der Instanz %s unter „Erlaubte Adressen für die Anmeldung“ eintragen.",
     "wrongCode": "Falscher Code",
-    "wrongPassword": "Falsches Passwort oder falscher Benutzername"
+    "wrongPassword": "Benutzername oder Passwort sind falsch"
 }
