@@ -373,6 +373,7 @@ This is off by default. When enabled:
 ### **WORK IN PROGRESS**
 * (@GermanBluefox) The login page for the adapters ws and socketio opens pages of other servers only if they are allowed in the settings of the instance
 * (@Apollon77) Revised all texts and the translations
+* (@GermanBluefox) Redundant pair of js-controller: supports the mode `warm`. The instance already runs on the second host and takes over within a few seconds
 
 ### 10.1.2 (2026-12-29)
 * (@GermanBluefox) After the login, the login page only opens pages of this server
