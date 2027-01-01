@@ -127,7 +127,7 @@ Examples:
 [GET] http://IP:8082/object/system.adapter.web.0
 ```
 
-Note: the option "Disable the object delivery (/object/<ID>)" must be deactivated in the web adapter settings to use this feature.
+Note: the option `Disable the object delivery (/object/<ID>)` must be deactivated in the web adapter settings to use this feature.
 
 ## The former built-in "Simple API"
 
