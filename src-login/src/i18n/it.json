@@ -1,17 +1,17 @@
 {
     "cannotGetAccessToken": "Impossibile ottenere il token di accesso",
     "code": "Codice",
-    "enterCode": "Autenticazione a due fattori: inserisci il codice dell'app di autenticazione o uno dei codici di backup.",
-    "enterLogin": "Nome di accesso",
+    "enterCode": "Autenticazione a due fattori: inserire il codice dell'app di autenticazione o uno dei codici di recupero.",
+    "enterLogin": "Nome utente",
     "enterPassword": "Password",
-    "login": "Login",
+    "login": "Accedi",
     "loginTitle": "Accesso Web",
-    "loginWithOidc": "Accesso singolo",
-    "oidcLoginFailed": "Accesso singolo non riuscito. Verifica il collegamento dell'account e riprova.",
+    "loginWithOidc": "Single Sign-On",
+    "oidcLoginFailed": "Single Sign-On non riuscito. Verificare il collegamento dell'account e riprovare.",
     "ra_Change color theme": "Cambia tema colore",
-    "staySignedIn": "Rimani connesso",
+    "staySignedIn": "Resta connesso",
     "targetRefused": "Questa pagina non può essere aperta dopo l'accesso",
-    "targetRefusedHint": "Se la pagina è tua, aggiungi questo indirizzo a \"Indirizzi consentiti per l'accesso\" nelle impostazioni dell'istanza %s.",
+    "targetRefusedHint": "Se si tratta della propria pagina, aggiungere questo indirizzo in \"Indirizzi consentiti per l'accesso\" nelle impostazioni dell'istanza %s.",
     "wrongCode": "Codice errato",
-    "wrongPassword": "Password o nome utente errati"
+    "wrongPassword": "Nome utente o password errati"
 }

@@ -13,5 +13,5 @@
     "targetRefused": "This page may not be opened after the login",
     "targetRefusedHint": "If it is your page, add this address to \"Allowed addresses for the login\" in the settings of the instance %s.",
     "wrongCode": "Wrong code",
-    "wrongPassword": "Wrong password or username"
+    "wrongPassword": "Invalid username or password"
 }
