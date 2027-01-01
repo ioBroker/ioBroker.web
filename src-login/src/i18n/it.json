@@ -6,7 +6,7 @@
     "enterPassword": "Password",
     "login": "Accedi",
     "loginTitle": "Accesso Web",
-    "loginWithOidc": "Single Sign-On",
+    "loginWithOidc": "Single sign-on",
     "oidcLoginFailed": "Single Sign-On non riuscito. Verificare il collegamento dell'account e riprovare.",
     "ra_Change color theme": "Cambia tema colore",
     "staySignedIn": "Resta connesso",

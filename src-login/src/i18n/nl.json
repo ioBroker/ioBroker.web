@@ -6,7 +6,7 @@
     "enterPassword": "Wachtwoord",
     "login": "Aanmelden",
     "loginTitle": "Web-aanmelding",
-    "loginWithOidc": "Single sign-on",
+    "loginWithOidc": "Eenmalige aanmelding",
     "oidcLoginFailed": "Single sign-on mislukt. De accountkoppeling controleren en opnieuw proberen.",
     "ra_Change color theme": "Kleurthema wijzigen",
     "staySignedIn": "Aangemeld blijven",

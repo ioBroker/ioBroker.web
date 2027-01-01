@@ -94,7 +94,7 @@
     "status": "stato",
     "time_out": "Timeout di accesso (s)",
     "to_create": "crea",
-    "to_read": "leggi",
+    "to_read": "lettura",
     "upload_image": "Carica immagine",
     "user": "Utente",
     "users": "Esegui come",
@@ -108,5 +108,5 @@
     "warning_incorrectly": "Avviso: disabilitare funzioni in uso può causare un comportamento imprevisto.",
     "whiteList": "Elenco di accesso",
     "whitelist_only_with_integrated_socket": "L'elenco di accesso funziona solo con il socket integrato",
-    "write": "scrivi"
+    "write": "scrittura"
 }
