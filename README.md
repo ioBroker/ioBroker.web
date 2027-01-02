@@ -370,6 +370,9 @@ This is off by default. When enabled:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Fixed: with the cache switched on, a user who opened `/login/` directly stayed on the login page after the sign-in (#771)
+
 ### 10.2.0 (2027-01-02)
 * (@GermanBluefox) The login page for the adapters ws and socketio opens pages of other servers only if they are allowed in the settings of the instance
 * (@Apollon77) Revised all texts and the translations

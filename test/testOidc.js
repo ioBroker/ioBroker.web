@@ -6,6 +6,7 @@ const { createServer } = require('node:http');
 const { generateKeyPairSync, sign } = require('node:crypto');
 const webPort = 18804;
 const userListWebPort = 18805;
+const cacheWebPort = 18808;
 const clientId = 'web-test-client';
 const unlinkedUser = 'oidc-unlinked-test-user';
 const linkedUser = 'oidc-linked-test-user';
@@ -173,10 +174,11 @@ function stopWeb(done) {
  *
  * @param baseUrl the address of web
  * @param code the code the identity provider hands back
+ * @param page the login page with the query string it was opened with
  */
-async function runSso(baseUrl, code) {
+async function runSso(baseUrl, code, page = '/login/index.html') {
     const start = await axios.get(`${baseUrl}/sso`, {
-        params: { method: 'login', redirectUrl: `${baseUrl}/login/index.html` },
+        params: { method: 'login', redirectUrl: `${baseUrl}${page}` },
         maxRedirects: 0,
         validateStatus: () => true,
     });
@@ -190,6 +192,20 @@ async function runSso(baseUrl, code) {
         params: { code, state: authorizationUrl.searchParams.get('state') },
         maxRedirects: 0,
         validateStatus: () => true,
+    });
+}
+
+/** Create the user that is linked with the identity of the identity provider */
+function createLinkedUser() {
+    return objects.setObject(`system.user.${linkedUser}`, {
+        _id: `system.user.${linkedUser}`,
+        type: 'user',
+        common: {
+            name: linkedUser,
+            enabled: true,
+            externalAuthentication: { oidc: { sub: linkedSubject } },
+        },
+        native: {},
     });
 }
 
@@ -219,16 +235,7 @@ describe('OIDC authentication', function () {
 
     it('signs a linked OIDC user in as this user, with a one-time code instead of tokens in the URL', async function () {
         this.timeout(10000);
-        await objects.setObject(`system.user.${linkedUser}`, {
-            _id: `system.user.${linkedUser}`,
-            type: 'user',
-            common: {
-                name: linkedUser,
-                enabled: true,
-                externalAuthentication: { oidc: { sub: linkedSubject } },
-            },
-            native: {},
-        });
+        await createLinkedUser();
 
         tokenSubject = linkedSubject;
         const callback = await runSso(baseUrl, 'linked-subject-code');
@@ -292,6 +299,57 @@ describe('OIDC authentication', function () {
 
         assert.strictEqual(response.status, 200);
         assert.ok(response.data.access_token);
+    });
+
+    after('Stop Web and the local OIDC issuer', function (done) {
+        this.timeout(15000);
+        stopWeb(done);
+    });
+});
+
+describe('OIDC authentication with the cache', function () {
+    const baseUrl = `http://localhost:${cacheWebPort}`;
+
+    before('Start Web with a local OIDC issuer and the cache enabled', async function () {
+        this.timeout(600000);
+        await startWeb(cacheWebPort, { oauth: true, userListEnabled: false, cache: true });
+        await createLinkedUser();
+        tokenSubject = linkedSubject;
+    });
+
+    it('keeps the requested page through the single sign-on (#771)', async function () {
+        this.timeout(10000);
+        const requested = '/vis-2/?main&a=1#start';
+        const callback = await runSso(
+            baseUrl,
+            'requested-page-code',
+            `/login/index.html?href=${encodeURIComponent(requested)}`,
+        );
+
+        const callbackUrl = new URL(callback.headers.location);
+        assert.ok(callbackUrl.searchParams.get('ssoCode'));
+        assert.strictEqual(callbackUrl.searchParams.get('href'), requested);
+    });
+
+    it('sends a signed-in user from the login page to the start page (#771)', async function () {
+        this.timeout(10000);
+        // the browser opens the login page before the login, so it could be in the cache by now
+        const loginPage = await axios.get(`${baseUrl}/login/`);
+        assert.ok(loginPage.data.includes('loginSso'));
+
+        const callback = await runSso(baseUrl, 'no-requested-page-code', '/login/');
+        const accessCookie = callback.headers['set-cookie']
+            ?.find(cookie => cookie.startsWith('access_token='))
+            ?.split(';')[0];
+        assert.ok(accessCookie);
+
+        const response = await axios.get(`${baseUrl}/login/`, {
+            headers: { Cookie: accessCookie },
+            maxRedirects: 0,
+            validateStatus: () => true,
+        });
+        assert.strictEqual(response.status, 302);
+        assert.strictEqual(new URL(response.headers.location, `${baseUrl}/login/`).pathname, '/');
     });
 
     after('Stop Web and the local OIDC issuer', function (done) {
