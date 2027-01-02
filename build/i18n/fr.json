@@ -1,8 +1,8 @@
 {
-    "Directory": "Annuaire",
-    "File %s not found": "Fichier %s non trouvé",
-    "File Name": "Nom de fichier",
+    "Directory": "Répertoire",
+    "File %s not found": "Fichier %s introuvable",
+    "File Name": "Nom du fichier",
     "File Size": "Taille du fichier",
     "Go to Homepage": "Aller à la page d'accueil",
-    "Refresh": "Rafraîchir"
+    "Refresh": "Actualiser"
 }

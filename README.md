@@ -370,7 +370,7 @@ This is off by default. When enabled:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 10.2.1 (2027-01-02)
 * (@GermanBluefox) Fixed: with the cache switched on, a user who opened `/login/` directly stayed on the login page after the sign-in (#771)
 
 ### 10.2.0 (2027-01-02)
@@ -391,9 +391,6 @@ This is off by default. When enabled:
 * (@GermanBluefox) Login page now uses the settings for background color and background image (#768)
 * (@GermanBluefox) Security: only the login page itself is delivered without a login
 * (@GermanBluefox) Access list: the address in `X-Forwarded-For` is only used if it comes from one of the trusted proxies. **If ioBroker.web runs behind a reverse proxy, enter its address in the settings of the access list**
-
-### 10.0.2 (2026-12-05)
-* (@GermanBluefox) Fixed: long requests over the socket, such as the export of a large vis-2 project, ended after 30 seconds with "timeout", and the export stopped without a message. The server now reports every 5 seconds the requests that are still being worked on, and the browser keeps waiting for them, up to 10 minutes (ws-server-library 5.1.0, ioBroker/ioBroker.vis-2#760)
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 

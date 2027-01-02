@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "web",
-    "version": "10.2.0",
+    "version": "10.2.1",
     "titleLang": {
       "en": "Web server",
       "de": "Webserver",
@@ -16,6 +16,19 @@
       "zh-cn": "Web 服务器"
     },
     "news": {
+      "10.2.1": {
+        "en": "Fixed: with the cache switched on, a user who opened `/login/` directly stayed on the login page after the sign-in (#771)",
+        "de": "Fix: Mit eingeschaltetem Cache blieb ein Benutzer, der `/login/` direkt nach der Anmeldung auf der Anmeldeseite (#771)",
+        "ru": "Исправлено: с включенным кэшем пользователь, который открыл «/login/» непосредственно остался на странице входа после входа (#771)",
+        "pt": "Corrigido: com o cache ligado, um usuário que abriu `/login/` ficou diretamente na página de login após o login (#771)",
+        "nl": "Fixed: met de cache ingeschakeld, bleef een gebruiker die de login geopend heeft direct op de aanmeldpagina na de aanmelding (#771)",
+        "fr": "Correction : avec l'activation du cache, un utilisateur qui a ouvert `/login/` est resté directement sur la page de connexion après la connexion (#771)",
+        "it": "Risolto: con la cache attivata, un utente che ha aperto `/login/` direttamente rimasto sulla pagina di login dopo il login (#771)",
+        "es": "Fijo: con el caché encendido, un usuario que abrió `/login/` directamente se quedó en la página de inicio de sesión después del registro (#771)",
+        "pl": "Naprawiono: przy włączonej pamięci podręcznej użytkownik, który otworzył '/ login /', pozostawał bezpośrednio na stronie logowania po zalogowaniu (# 771)",
+        "uk": "Виправлено: з кеш-пам'яткою, користувач, який відкрив `/login/`, безпосередньо залишився на сторінці входу після входу (#771)",
+        "zh-cn": "固定: 打开缓存后, 一个用户在登录页上直接打开 `/login/' (# 771)"
+      },
       "10.2.0": {
         "en": "The login page for the adapters ws and socketio opens pages of other servers only if they are allowed in the settings of the instance\nRevised all texts and the translations\nRedundant pair of js-controller: supports the mode `warm`. The instance already runs on the second host and takes over within a few seconds",
         "de": "Die Login-Seite für die Adapter ws und socketio öffnet Seiten anderer Server nur, wenn sie in den Einstellungen der Instanz erlaubt sind\nAlle Texte und die Übersetzungen überarbeitet\nRedundantes Paar von js-controller: unterstützt den Modus `warm`. Die Instanz läuft auf dem zweiten Host bereits und übernimmt innerhalb weniger Sekunden",
@@ -93,19 +106,6 @@
         "pl": "Naprawiono: od wersji 10.0.0 vis-2 i inne strony pozostawały na ekranie ładowania w Safari starszym niż 16.4 (iPady i iPhone'y z iOS/iPadOS 15 i starszymi). Dostarczany klient socketu `socket.io.js` zawierał statyczny blok klasy, którego te przeglądarki nie potrafią przetworzyć (ws-server-library 5.0.12, #750)",
         "uk": "Виправлено: починаючи з 10.0.0, vis-2 та інші сторінки залишалися на екрані завантаження в Safari до 16.4 (iPad та iPhone з iOS/iPadOS 15 і старішими версіями). Клієнт сокета `socket.io.js`, що постачається, містив статичний блок класу, який ці браузери не можуть обробити (ws-server-library 5.0.12, #750)",
         "zh-cn": "修复：自 10.0.0 起，vis-2 和其他页面在 16.4 之前的 Safari（iOS/iPadOS 15 及更早版本的 iPad 和 iPhone）中一直停留在加载画面。随附的套接字客户端 `socket.io.js` 包含类静态块，这些浏览器无法解析 (ws-server-library 5.0.12, #750)"
-      },
-      "10.0.0": {
-        "en": "Breaking change: socket.io is no longer supported. The socket is always the integrated one with pure web sockets (or none); the choice of socket.io, of a ws or socketio instance and the settings *Force Web-Sockets*, *Ping interval* and *Ping timeout* are removed. An instance set to another socket uses the integrated one and warns in the log\nThe permissive CORS headers that came with the socket of another instance are gone; CORS is set in the tab *CORS* (and still in the log level debug)",
-        "de": "Inkompatible Änderung: socket.io wird nicht mehr unterstützt. Der Socket ist immer der integrierte mit reinen WebSockets (oder keiner); die Auswahl von socket.io, einer ws- oder socketio-Instanz und die Einstellungen *Force Web-Sockets*, *Ping interval* und *Ping timeout* sind entfernt. Eine Instanz, die auf einen anderen Socket eingestellt ist, verwendet den integrierten und warnt im Log\nDie großzügigen CORS-Header, die mit dem Socket einer anderen Instanz kamen, sind entfallen; CORS wird im Tab *CORS* eingestellt (und weiterhin im Log-Level debug)",
-        "ru": "Несовместимое изменение: socket.io больше не поддерживается. Сокет всегда встроенный, на чистых веб-сокетах (или отсутствует); выбор socket.io, экземпляра ws или socketio и настройки *Force Web-Sockets*, *Ping interval* и *Ping timeout* удалены. Экземпляр, настроенный на другой сокет, использует встроенный и выводит предупреждение в журнал\nРазрешающие заголовки CORS, которые приходили с сокетом другого экземпляра, удалены; CORS настраивается на вкладке *CORS* (и по-прежнему в уровне журнала debug)",
-        "pt": "Mudança incompatível: o socket.io não é mais suportado. O socket é sempre o integrado, com web sockets puros (ou nenhum); a escolha de socket.io, de uma instância ws ou socketio e as configurações *Force Web-Sockets*, *Ping interval* e *Ping timeout* foram removidas. Uma instância configurada para outro socket usa o integrado e emite um aviso no log\nOs cabeçalhos CORS permissivos que vinham com o socket de outra instância foram removidos; o CORS é configurado na aba *CORS* (e continua no nível de log debug)",
-        "nl": "Incompatibele wijziging: socket.io wordt niet meer ondersteund. De socket is altijd de geïntegreerde met pure websockets (of geen); de keuze voor socket.io, voor een ws- of socketio-instantie en de instellingen *Force Web-Sockets*, *Ping interval* en *Ping timeout* zijn verwijderd. Een instantie die op een andere socket is ingesteld, gebruikt de geïntegreerde en geeft een waarschuwing in het log\nDe ruime CORS-headers die met de socket van een andere instantie meekwamen, zijn verdwenen; CORS wordt ingesteld op het tabblad *CORS* (en nog steeds in logniveau debug)",
-        "fr": "Changement incompatible : socket.io n'est plus pris en charge. Le socket est toujours le socket intégré avec des web sockets purs (ou aucun) ; le choix de socket.io, d'une instance ws ou socketio et les paramètres *Force Web-Sockets*, *Ping interval* et *Ping timeout* sont supprimés. Une instance réglée sur un autre socket utilise le socket intégré et affiche un avertissement dans le journal\nLes en-têtes CORS permissifs fournis avec le socket d'une autre instance ont disparu ; CORS se règle dans l'onglet *CORS* (et toujours au niveau de journal debug)",
-        "it": "Modifica incompatibile: socket.io non è più supportato. Il socket è sempre quello integrato con web socket puri (o nessuno); la scelta di socket.io, di un'istanza ws o socketio e le impostazioni *Force Web-Sockets*, *Ping interval* e *Ping timeout* sono state rimosse. Un'istanza impostata su un altro socket usa quello integrato e scrive un avviso nel log\nLe intestazioni CORS permissive fornite con il socket di un'altra istanza non ci sono più; CORS si imposta nella scheda *CORS* (e ancora nel livello di log debug)",
-        "es": "Cambio incompatible: socket.io ya no es compatible. El socket es siempre el integrado con web sockets puros (o ninguno); se eliminan la elección de socket.io, de una instancia ws o socketio y los ajustes *Force Web-Sockets*, *Ping interval* y *Ping timeout*. Una instancia configurada con otro socket usa el integrado y muestra una advertencia en el registro\nLas cabeceras CORS permisivas que venían con el socket de otra instancia ya no existen; CORS se configura en la pestaña *CORS* (y sigue en el nivel de registro debug)",
-        "pl": "Zmiana niezgodna wstecz: socket.io nie jest już obsługiwany. Socket jest zawsze zintegrowany, z czystymi web socketami (lub żaden); wybór socket.io, instancji ws lub socketio oraz ustawienia *Force Web-Sockets*, *Ping interval* i *Ping timeout* zostały usunięte. Instancja ustawiona na inny socket używa zintegrowanego i zapisuje ostrzeżenie w logu\nLiberalne nagłówki CORS, które przychodziły z socketem innej instancji, zostały usunięte; CORS ustawia się w zakładce *CORS* (i nadal na poziomie logu debug)",
-        "uk": "Несумісна зміна: socket.io більше не підтримується. Сокет завжди вбудований, на чистих веб-сокетах (або відсутній); вибір socket.io, екземпляра ws або socketio та налаштування *Force Web-Sockets*, *Ping interval* і *Ping timeout* видалено. Екземпляр, налаштований на інший сокет, використовує вбудований і пише попередження в журнал\nДозвільні заголовки CORS, які надходили із сокетом іншого екземпляра, прибрано; CORS налаштовується на вкладці *CORS* (і, як і раніше, на рівні журналу debug)",
-        "zh-cn": "不兼容的更改：不再支持 socket.io。套接字始终是使用纯 WebSocket 的集成套接字（或不使用）；socket.io、ws 或 socketio 实例的选择以及 *Force Web-Sockets*、*Ping interval* 和 *Ping timeout* 设置已移除。设置为其他套接字的实例会使用集成套接字，并在日志中发出警告\n随其他实例的套接字一起提供的宽松 CORS 标头已移除；CORS 在 *CORS* 选项卡中设置（并且仍在日志级别 debug 中）"
       }
     },
     "desc": {

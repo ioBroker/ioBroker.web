@@ -3269,13 +3269,8 @@ class WebAdapter extends adapter_core_1.Adapter {
                                 this.send404(res, req.originalUrl);
                             }
                             else {
-                                // Store file in cache
-                                if (this.config.cache) {
-                                    this.cacheFile(id, url, {
-                                        buffer: node_buffer_1.Buffer.from(buffer),
-                                        mimeType: 'text/html',
-                                    });
-                                }
+                                // Not stored in `this.cache`: a page from there is sent without the check above, and a
+                                // signed-in user would get the login page again. `this.loginPage` keeps it in memory.
                                 res.set('Cache-Control', 'no-cache');
                                 res.contentType('text/html');
                                 res.status(200).send(buffer.toString());
