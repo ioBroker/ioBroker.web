@@ -18,16 +18,16 @@
     "news": {
       "10.2.1": {
         "en": "Fixed: with the cache switched on, a user who opened `/login/` directly stayed on the login page after the sign-in (#771)",
-        "de": "Fix: Mit eingeschaltetem Cache blieb ein Benutzer, der `/login/` direkt nach der Anmeldung auf der Anmeldeseite (#771)",
-        "ru": "Исправлено: с включенным кэшем пользователь, который открыл «/login/» непосредственно остался на странице входа после входа (#771)",
-        "pt": "Corrigido: com o cache ligado, um usuário que abriu `/login/` ficou diretamente na página de login após o login (#771)",
-        "nl": "Fixed: met de cache ingeschakeld, bleef een gebruiker die de login geopend heeft direct op de aanmeldpagina na de aanmelding (#771)",
-        "fr": "Correction : avec l'activation du cache, un utilisateur qui a ouvert `/login/` est resté directement sur la page de connexion après la connexion (#771)",
-        "it": "Risolto: con la cache attivata, un utente che ha aperto `/login/` direttamente rimasto sulla pagina di login dopo il login (#771)",
-        "es": "Fijo: con el caché encendido, un usuario que abrió `/login/` directamente se quedó en la página de inicio de sesión después del registro (#771)",
-        "pl": "Naprawiono: przy włączonej pamięci podręcznej użytkownik, który otworzył '/ login /', pozostawał bezpośrednio na stronie logowania po zalogowaniu (# 771)",
-        "uk": "Виправлено: з кеш-пам'яткою, користувач, який відкрив `/login/`, безпосередньо залишився на сторінці входу після входу (#771)",
-        "zh-cn": "固定: 打开缓存后, 一个用户在登录页上直接打开 `/login/' (# 771)"
+        "de": "Behoben: Wer `/login/` direkt geöffnet hatte, blieb bei eingeschaltetem Cache nach der Anmeldung auf der Login-Seite (#771)",
+        "ru": "Исправлено: при включённом кэше пользователь, открывший `/login/` напрямую, после входа оставался на странице входа (#771)",
+        "pt": "Corrigido: com a cache ativada, quem abria `/login/` diretamente permanecia na página de login depois de iniciar sessão (#771)",
+        "nl": "Opgelost: wie `/login/` rechtstreeks opende, bleef bij ingeschakelde cache na het aanmelden op de inlogpagina (#771)",
+        "fr": "Corrigé : lorsque le cache était activé, un utilisateur qui ouvrait `/login/` directement restait sur la page de connexion après s'être connecté (#771)",
+        "it": "Corretto: con la cache attivata, chi apriva direttamente `/login/` restava sulla pagina di login dopo l'accesso (#771)",
+        "es": "Corregido: con la caché activada, quien abría `/login/` directamente permanecía en la página de inicio de sesión después de iniciar sesión (#771)",
+        "pl": "Naprawiono: przy włączonej pamięci podręcznej użytkownik, który otworzył `/login/` bezpośrednio, po zalogowaniu pozostawał na stronie logowania (#771)",
+        "uk": "Виправлено: з увімкненим кешем користувач, який відкрив `/login/` напряму, після входу залишався на сторінці входу (#771)",
+        "zh-cn": "已修复：启用缓存时，直接打开 `/login/` 的用户在登录后仍停留在登录页面 (#771)"
       },
       "10.2.0": {
         "en": "The login page for the adapters ws and socketio opens pages of other servers only if they are allowed in the settings of the instance\nRevised all texts and the translations\nRedundant pair of js-controller: supports the mode `warm`. The instance already runs on the second host and takes over within a few seconds",
@@ -184,7 +184,50 @@
         "dsn": "https://3acf24332d994549bfa3b86e06062c21@sentry.iobroker.net/16"
       }
     },
-    "tier": 3
+    "tier": 3,
+    "messages": [
+      {
+        "condition": {
+          "operand": "and",
+          "rules": [
+            "oldVersion<10.0.0",
+            "newVersion>=10.0.0"
+          ]
+        },
+        "title": {
+          "en": "socket.io is no longer supported",
+          "de": "socket.io wird nicht mehr unterstützt",
+          "ru": "socket.io больше не поддерживается",
+          "pt": "O socket.io já não é suportado",
+          "nl": "socket.io wordt niet meer ondersteund",
+          "fr": "socket.io n'est plus pris en charge",
+          "it": "socket.io non è più supportato",
+          "es": "socket.io ya no es compatible",
+          "pl": "socket.io nie jest już obsługiwany",
+          "uk": "socket.io більше не підтримується",
+          "zh-cn": "不再支持 socket.io"
+        },
+        "text": {
+          "en": "The web adapter now always uses its integrated socket with pure web sockets. The socket of a ws or socketio instance is no longer used. Pages that load \"/socket.io/socket.io.js\" from this server keep working. Apps and programs with their own socket.io client can no longer connect. If pages of other servers access this instance, please check the CORS settings.",
+          "de": "Der Web-Adapter verwendet jetzt immer seinen integrierten Socket mit reinen WebSockets. Der Socket einer ws- oder socketio-Instanz wird nicht mehr verwendet. Seiten, die \"/socket.io/socket.io.js\" von diesem Server laden, funktionieren weiterhin. Apps und Programme mit einem eigenen socket.io-Client können sich nicht mehr verbinden. Wenn Seiten anderer Server auf diese Instanz zugreifen, bitte die CORS-Einstellungen prüfen.",
+          "ru": "Адаптер web теперь всегда использует встроенный сокет на чистых веб-сокетах. Сокет экземпляра ws или socketio больше не используется. Страницы, которые загружают \"/socket.io/socket.io.js\" с этого сервера, продолжают работать. Приложения и программы с собственным клиентом socket.io больше не смогут подключиться. Если к этому экземпляру обращаются страницы с других серверов, проверьте настройки CORS.",
+          "pt": "O adaptador web usa agora sempre o seu socket integrado com web sockets puros. O socket de uma instância ws ou socketio já não é usado. As páginas que carregam \"/socket.io/socket.io.js\" deste servidor continuam a funcionar. As aplicações e os programas com o seu próprio cliente socket.io já não conseguem ligar-se. Se páginas de outros servidores acederem a esta instância, verifique as configurações de CORS.",
+          "nl": "De web-adapter gebruikt nu altijd zijn geïntegreerde socket met pure websockets. De socket van een ws- of socketio-instantie wordt niet meer gebruikt. Pagina's die \"/socket.io/socket.io.js\" van deze server laden, blijven werken. Apps en programma's met een eigen socket.io-client kunnen geen verbinding meer maken. Als pagina's van andere servers deze instantie gebruiken, controleer dan de CORS-instellingen.",
+          "fr": "L'adaptateur web utilise désormais toujours son socket intégré avec des web sockets purs. Le socket d'une instance ws ou socketio n'est plus utilisé. Les pages qui chargent \"/socket.io/socket.io.js\" depuis ce serveur continuent de fonctionner. Les applications et programmes dotés de leur propre client socket.io ne peuvent plus se connecter. Si des pages d'autres serveurs accèdent à cette instance, veuillez vérifier les paramètres CORS.",
+          "it": "L'adattatore web ora usa sempre il proprio socket integrato con web socket puri. Il socket di un'istanza ws o socketio non viene più usato. Le pagine che caricano \"/socket.io/socket.io.js\" da questo server continuano a funzionare. Le app e i programmi con un proprio client socket.io non possono più connettersi. Se pagine di altri server accedono a questa istanza, verificare le impostazioni CORS.",
+          "es": "El adaptador web ahora usa siempre su socket integrado con web sockets puros. El socket de una instancia ws o socketio ya no se usa. Las páginas que cargan \"/socket.io/socket.io.js\" desde este servidor siguen funcionando. Las aplicaciones y los programas con su propio cliente socket.io ya no pueden conectarse. Si páginas de otros servidores acceden a esta instancia, compruebe la configuración de CORS.",
+          "pl": "Adapter web używa teraz zawsze swojego zintegrowanego socketu z czystymi web socketami. Socket instancji ws lub socketio nie jest już używany. Strony, które ładują \"/socket.io/socket.io.js\" z tego serwera, nadal działają. Aplikacje i programy z własnym klientem socket.io nie mogą się już połączyć. Jeśli strony z innych serwerów korzystają z tej instancji, należy sprawdzić ustawienia CORS.",
+          "uk": "Адаптер web тепер завжди використовує свій вбудований сокет на чистих вебсокетах. Сокет екземпляра ws або socketio більше не використовується. Сторінки, які завантажують \"/socket.io/socket.io.js\" з цього сервера, працюють і надалі. Застосунки та програми з власним клієнтом socket.io більше не зможуть підключитися. Якщо до цього екземпляра звертаються сторінки з інших серверів, перевірте налаштування CORS.",
+          "zh-cn": "web 适配器现在始终使用其基于纯 WebSocket 的集成套接字。不再使用 ws 或 socketio 实例的套接字。从此服务器加载 \"/socket.io/socket.io.js\" 的页面可继续工作。自带 socket.io 客户端的应用和程序将无法再连接。如果其他服务器的页面访问此实例，请检查 CORS 设置。"
+        },
+        "link": "https://github.com/ioBroker/ioBroker.web#socket",
+        "level": "warn",
+        "buttons": [
+          "agree",
+          "cancel"
+        ]
+      }
+    ]
   },
   "native": {
     "accessControlEnabled": false,
