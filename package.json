@@ -21,7 +21,7 @@
   "dependencies": {
     "@iobroker/adapter-core": "^3.5.0",
     "@iobroker/socket-classes": "^2.14.3",
-    "@iobroker/webserver": "^3.6.0",
+    "@iobroker/webserver": "^3.7.0",
     "@iobroker/ws-server-library": "^5.1.0",
     "body-parser": "^2.4.0",
     "compression": "^1.8.2",
