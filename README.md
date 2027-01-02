@@ -370,6 +370,10 @@ This is off by default. When enabled:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
+### **WORK IN PROGRESS**
+* (@GermanBluefox) Update from a version before 10.0.0: admin shows a note that socket.io is no longer supported
+* (@GermanBluefox) Corrected the translations of the news
+
 ### 10.2.1 (2027-01-02)
 * (@GermanBluefox) Fixed: with the cache switched on, a user who opened `/login/` directly stayed on the login page after the sign-in (#771)
 
