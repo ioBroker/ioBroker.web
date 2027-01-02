@@ -1,7 +1,7 @@
 {
   "common": {
     "name": "web",
-    "version": "10.1.2",
+    "version": "10.2.0",
     "titleLang": {
       "en": "Web server",
       "de": "Webserver",
@@ -16,6 +16,19 @@
       "zh-cn": "Web 服务器"
     },
     "news": {
+      "10.2.0": {
+        "en": "The login page for the adapters ws and socketio opens pages of other servers only if they are allowed in the settings of the instance\nRevised all texts and the translations\nRedundant pair of js-controller: supports the mode `warm`. The instance already runs on the second host and takes over within a few seconds",
+        "de": "Die Login-Seite für die Adapter ws und socketio öffnet Seiten anderer Server nur, wenn sie in den Einstellungen der Instanz erlaubt sind\nAlle Texte und die Übersetzungen überarbeitet\nRedundantes Paar von js-controller: unterstützt den Modus `warm`. Die Instanz läuft auf dem zweiten Host bereits und übernimmt innerhalb weniger Sekunden",
+        "ru": "Страница входа для адаптеров ws и socketio открывает страницы других серверов, только если они разрешены в настройках экземпляра\nПереработаны все тексты и переводы\nРезервированная пара js-controller: поддерживается режим `warm`. Экземпляр уже запущен на втором хосте и берёт на себя работу в течение нескольких секунд",
+        "pt": "A página de login para os adaptadores ws e socketio só abre páginas de outros servidores se estas forem permitidas nas configurações da instância\nTodos os textos e traduções foram revistos\nPar redundante de js-controller: suporta o modo `warm`. A instância já está em execução no segundo host e assume o controlo em poucos segundos",
+        "nl": "De inlogpagina voor de adapters ws en socketio opent pagina's van andere servers alleen als ze in de instellingen van de instantie zijn toegestaan\nAlle teksten en vertalingen herzien\nRedundant paar van js-controller: ondersteunt de modus `warm`. De instantie draait al op de tweede host en neemt het binnen enkele seconden over",
+        "fr": "La page de connexion pour les adaptateurs ws et socketio n'ouvre les pages d'autres serveurs que si elles sont autorisées dans les paramètres de l'instance\nTous les textes et les traductions ont été révisés\nPaire redondante de js-controller : prend en charge le mode `warm`. L'instance fonctionne déjà sur le second hôte et prend le relais en quelques secondes",
+        "it": "La pagina di accesso per gli adattatori ws e socketio apre le pagine di altri server solo se sono consentite nelle impostazioni dell'istanza\nRivisti tutti i testi e le traduzioni\nCoppia ridondante di js-controller: supporta la modalità `warm`. L'istanza è già in esecuzione sul secondo host e subentra in pochi secondi",
+        "es": "La página de inicio de sesión para los adaptadores ws y socketio solo abre páginas de otros servidores si están permitidas en la configuración de la instancia\nSe han revisado todos los textos y las traducciones\nPar redundante de js-controller: admite el modo `warm`. La instancia ya se ejecuta en el segundo host y toma el relevo en pocos segundos",
+        "pl": "Strona logowania dla adapterów ws i socketio otwiera strony innych serwerów tylko wtedy, gdy są dozwolone w ustawieniach instancji\nPoprawiono wszystkie teksty i tłumaczenia\nRedundantna para js-controller: obsługuje tryb `warm`. Instancja działa już na drugim hoście i przejmuje pracę w ciągu kilku sekund",
+        "uk": "Сторінка входу для адаптерів ws і socketio відкриває сторінки інших серверів, лише якщо їх дозволено в налаштуваннях екземпляра\nПерероблено всі тексти та переклади\nРезервована пара js-controller: підтримується режим `warm`. Екземпляр уже працює на другому хості й перебирає роботу протягом кількох секунд",
+        "zh-cn": "适配器 ws 和 socketio 的登录页面仅在实例设置中允许时才会打开其他服务器的页面\n修订了所有文本和翻译\njs-controller 冗余对：支持 `warm` 模式。实例已在第二台主机上运行，并在几秒钟内接管"
+      },
       "10.1.2": {
         "en": "After the login, the login page only opens pages of this server",
         "de": "Nach der Anmeldung öffnet die Anmeldeseite nur noch Seiten dieses Servers",
@@ -93,19 +106,6 @@
         "pl": "Zmiana niezgodna wstecz: socket.io nie jest już obsługiwany. Socket jest zawsze zintegrowany, z czystymi web socketami (lub żaden); wybór socket.io, instancji ws lub socketio oraz ustawienia *Force Web-Sockets*, *Ping interval* i *Ping timeout* zostały usunięte. Instancja ustawiona na inny socket używa zintegrowanego i zapisuje ostrzeżenie w logu\nLiberalne nagłówki CORS, które przychodziły z socketem innej instancji, zostały usunięte; CORS ustawia się w zakładce *CORS* (i nadal na poziomie logu debug)",
         "uk": "Несумісна зміна: socket.io більше не підтримується. Сокет завжди вбудований, на чистих веб-сокетах (або відсутній); вибір socket.io, екземпляра ws або socketio та налаштування *Force Web-Sockets*, *Ping interval* і *Ping timeout* видалено. Екземпляр, налаштований на інший сокет, використовує вбудований і пише попередження в журнал\nДозвільні заголовки CORS, які надходили із сокетом іншого екземпляра, прибрано; CORS налаштовується на вкладці *CORS* (і, як і раніше, на рівні журналу debug)",
         "zh-cn": "不兼容的更改：不再支持 socket.io。套接字始终是使用纯 WebSocket 的集成套接字（或不使用）；socket.io、ws 或 socketio 实例的选择以及 *Force Web-Sockets*、*Ping interval* 和 *Ping timeout* 设置已移除。设置为其他套接字的实例会使用集成套接字，并在日志中发出警告\n随其他实例的套接字一起提供的宽松 CORS 标头已移除；CORS 在 *CORS* 选项卡中设置（并且仍在日志级别 debug 中）"
-      },
-      "9.8.1": {
-        "en": "The integrated socket answers `extendObject` (socket-classes 2.13.0, with the same right `object.write` as `setObject`); before, a page calling it waited for ever",
-        "de": "Der integrierte Socket beantwortet `extendObject` (socket-classes 2.13.0, mit demselben Recht `object.write` wie `setObject`); vorher wartete eine Seite, die es aufrief, endlos",
-        "ru": "Встроенный сокет отвечает на `extendObject` (socket-classes 2.13.0, с тем же правом `object.write`, что и `setObject`); раньше вызвавшая его страница ждала бесконечно",
-        "pt": "O socket integrado responde a `extendObject` (socket-classes 2.13.0, com o mesmo direito `object.write` que `setObject`); antes, uma página que o chamava esperava para sempre",
-        "nl": "De geïntegreerde socket beantwoordt `extendObject` (socket-classes 2.13.0, met hetzelfde recht `object.write` als `setObject`); voorheen wachtte een pagina die het aanriep eindeloos",
-        "fr": "Le socket intégré répond à `extendObject` (socket-classes 2.13.0, avec le même droit `object.write` que `setObject`) ; auparavant, une page qui l'appelait attendait indéfiniment",
-        "it": "Il socket integrato risponde a `extendObject` (socket-classes 2.13.0, con lo stesso diritto `object.write` di `setObject`); prima, una pagina che lo chiamava restava in attesa all'infinito",
-        "es": "El socket integrado responde a `extendObject` (socket-classes 2.13.0, con el mismo derecho `object.write` que `setObject`); antes, una página que lo llamaba esperaba indefinidamente",
-        "pl": "Zintegrowany socket odpowiada na `extendObject` (socket-classes 2.13.0, z tym samym prawem `object.write` co `setObject`); wcześniej strona, która go wywołała, czekała w nieskończoność",
-        "uk": "Вбудований сокет відповідає на `extendObject` (socket-classes 2.13.0, з тим самим правом `object.write`, що й `setObject`); раніше сторінка, яка його викликала, чекала безкінечно",
-        "zh-cn": "集成套接字会响应 `extendObject`（socket-classes 2.13.0，所需权限 `object.write` 与 `setObject` 相同）；以前调用它的页面会一直等待"
       }
     },
     "desc": {

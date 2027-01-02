@@ -370,7 +370,7 @@ This is off by default. When enabled:
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 10.2.0 (2027-01-02)
 * (@GermanBluefox) The login page for the adapters ws and socketio opens pages of other servers only if they are allowed in the settings of the instance
 * (@Apollon77) Revised all texts and the translations
 * (@GermanBluefox) Redundant pair of js-controller: supports the mode `warm`. The instance already runs on the second host and takes over within a few seconds
@@ -391,9 +391,6 @@ This is off by default. When enabled:
 
 ### 10.0.2 (2026-12-05)
 * (@GermanBluefox) Fixed: long requests over the socket, such as the export of a large vis-2 project, ended after 30 seconds with "timeout", and the export stopped without a message. The server now reports every 5 seconds the requests that are still being worked on, and the browser keeps waiting for them, up to 10 minutes (ws-server-library 5.1.0, ioBroker/ioBroker.vis-2#760)
-
-### 10.0.1 (2026-12-05)
-* (@GermanBluefox) Fixed: vis-2 and other pages stayed on their loading screen in Safari before 16.4 (iPads and iPhones with iOS/iPadOS 15 and older) since 10.0.0. The delivered socket client `socket.io.js` contained a class static block, which these browsers cannot parse (ws-server-library 5.0.12, #750)
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
